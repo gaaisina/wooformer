@@ -4,6 +4,8 @@ class BaseGameObject {
       constructor (x, y, width, height, imagePaths) {
         this.x = x;
         this.y = y;
+        this.previousX = this.x;
+        this.previousY = this.y
         this.active = true;
         this.width = width;
         this.height = height;
@@ -11,13 +13,15 @@ class BaseGameObject {
         this.yVelocity = 0;
         // this.loadImages(imagePaths);
         global.allGameObjects.push(this);
-        // this.index = global.allGameObjects.length - 1 ;
+        this.index = global.allGameObjects.length - 1 ;
     }
-    name = "";
+    
 
-  
-    // xVelocity = 0;
-    // yVelocity = 0;
+    storePreviousPosition = function () {
+        this.previousX = this.x;
+        this.previousY = this.y;
+  }
+
     // previousX = 0;
     // previousY = 0;
 

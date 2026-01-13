@@ -3,11 +3,13 @@ import { Dog } from "./gameObjects/dog.js";
 import { BaseGameObject } from "./gameObjects/baseGameObject.js";
 import { Platform } from "./gameObjects/platform.js";
 import { Grass } from "./gameObjects/grass.js";
+import { Bone } from "./gameObjects/bone.js";
 
 function gameLoop(totalTime) {
     global.deltaTime = totalTime - global.previousTotalTime;
     global.previousTotalTime = totalTime;
     global.deltaTime /= 1000;
+
 
     global.ctx.clearRect(0, 0, global.canvas.width, global.canvas.height);
 
@@ -16,7 +18,7 @@ function gameLoop(totalTime) {
         if (currentGameobject.active == false) {
             continue;
         }
-
+        currentGameobject.storePreviousPosition();
         currentGameobject.update();
         global.checkCollisionWithAnyObject(currentGameobject);
         currentGameobject.draw();
@@ -28,15 +30,26 @@ function gameLoop(totalTime) {
 function setVelocity(eventInformation) {
     switch (eventInformation.key) {
         case "d":
-            
+            if("d" && global.playerFigure.x < 2000 ){
             global.playerFigure.xVelocity = 200;
-            
+            global.worldScrollSpeed = 0;
+            } else {
+                global.playerFigure.xVelocity = 0;
+                global.worldScrollSpeed = 100;
+                
+            }
+    
             break;
         case "a":
-             global.playerFigure.xVelocity = -200;
+            if("a" && global.playerFigure.x > 100 ){
+            global.playerFigure.xVelocity = -200;
+            } else {
+                global.playerFigure.xVelocity = 0;
+                global.worldScrollSpeed = -100;
+            }
             break;
         case "w":
-            global.playerFigure.yVelocity = -3000;
+            global.playerFigure.yVelocity = -2000
             break;
     }
 }
@@ -45,13 +58,13 @@ function clearVelocity(eventInformation) {
     switch (eventInformation.key) {
         case "d":
            global.playerFigure.xVelocity = 0;
+           global.worldScrollSpeed = 0;
             break;
         case "a":
-        global.playerFigure.xVelocity = 0;
+            global.playerFigure.xVelocity = 0;
 
             break;
         case "w":
-           global.playerFigure.yVelocity = 100 ;
            
             break;
     }
@@ -60,17 +73,21 @@ function clearVelocity(eventInformation) {
 
 function intializeGame() { 
     
-    global.playerFigure = new Dog(100, 744, 64, 64);
+    global.playerFigure = new Dog(100, 950, 30, 30);
+    
     // global.playerFigure.useImagesAsSpritesheet(9, 4);
   
     let grassWidth = global.canvas.width;
     let grassHeight = global.canvas.height;
     let grassY  = global.playerFigure.y + global.playerFigure.height;
     let grass = new Grass(0, grassY, grassWidth, grassHeight);
-      let platform = new Platform(300, 844, 200, 100);
+    let platform = new Platform(300, grassY - 200, 100, 50);
     // let platform1 = new Platform(800, grassY - 100, 200, 100);
-    let platform2 = new Platform(1200, grassY - 250, 90, 70);
-    let platform3 = new Platform(1400, grassY - 300, 90, 70);
+    let platform2 = new Platform(600, grassY - 150, 50, 20);
+    let platform3 = new Platform(800, grassY - 100, 50, 20);
+    let platform4 = new Platform(1300, grassY - 80, 100, 80);
+    let platform5 = new Platform(1500, grassY - 200, 50, 20);
+    let bone = new Bone(350, grassY - 300, 20, 20);
     
 }
 
