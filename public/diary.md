@@ -3,3 +3,6 @@ Today i started and wanted to set up as much basics as possible.
 In the beginning it took me a very long time to decide whether i want to use the template or start the whole thing from scratch.
 I decided to use the template, so tehn it took me some time to reorganize everything, so it was kind of my own fault, 
 could've spent lesstime n all that stuff probably:) Nevertheless, today i made the object move, implement gravity(kind of) and set up collision detection with platforms.
+Day 2. 13.01.2026
+Didn't get as much work done today as i wanted to be honest. Implemeted the enemy, the score and life boards, also made the respawmn effect, whener the charcter loses alife. 
+Still struggling with collision detection with platforms.
