@@ -82,9 +82,9 @@ class Dog extends BaseGameObject {
                     this.y = platformBounds.top - this.height;
                     this.yVelocity = 0;
                     this.onGround = true;
-                    } else if(this.y = platformBounds.bottom){
+                    } else if(overlapBottom < platformBounds.bottom){
                     // Collision from bottom (player hitting platform from below)
-                    // this.y = platformBounds.bottom;
+                    this.y = platformBounds.bottom;
                     this.yVelocity += this.gravity * global.deltaTime;
                     }   
                 } 

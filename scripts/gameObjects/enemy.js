@@ -11,7 +11,7 @@ class Enemy extends BaseGameObject {
     update = function () {
         this.storePreviousPosition();
         this.y += this.yVelocity * global.deltaTime;
-        this.x -= global.worldScrollSpeed * global.deltaTime
+        this.x -= this.xVelocity * global.deltaTime
         
         if( this.y <= this.yMax){
             this.yVelocity = 200;

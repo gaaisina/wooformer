@@ -8,7 +8,7 @@ global.previousTotalTime = 0;
 global.deltaTime = 0;
 global.allGameObjects = [];
 global.playerFigure;
-global.bonesCollected = 5;
+global.bonesCollected = 8;
 global.STATES = {
   MENU: 'menu',
   PLAYING: 'playing',
@@ -16,7 +16,7 @@ global.STATES = {
   GAMEWON: `gamewon`
 };
 global.gameState = global.STATES.MENU;
-global.worldScrollSpeed = 0;
+
 
 global.getCanvasBounds = function () {
     let bounds = {
