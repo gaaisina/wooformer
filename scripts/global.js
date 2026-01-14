@@ -3,22 +3,27 @@ let global = {};
 
 global.canvas = document.querySelector("#canvas");
 global.ctx = canvas.getContext("2d");
-global.canvas.width = 2300;
-global.canvas.height = 600;
+
 global.previousTotalTime = 0;
 global.deltaTime = 0;
 global.allGameObjects = [];
 global.playerFigure;
 global.bonesCollected = 5;
-// global.worldScrollSpeed = 0;
+global.STATES = {
+  MENU: 'menu',
+  PLAYING: 'playing',
+  GAMEOVER: 'gameover',
+  GAMEWON: `gamewon`
+};
+global.gameState = global.STATES.MENU;
+global.worldScrollSpeed = 0;
 
 global.getCanvasBounds = function () {
     let bounds = {
         left: 0,
         right: this.canvas.width,
         top: 0, 
-        bottom: this.canvas.height
-    };
+            };
     return bounds;
 };
 

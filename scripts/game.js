@@ -7,30 +7,102 @@ import { Bone } from "./gameObjects/bone.js";
 import { Enemy } from "./gameObjects/enemy.js";
 import { ScoreCounter } from "./gameObjects/scoreCounter.js";
 import { LifeCounter } from "./gameObjects/lifeCounter.js";
+import { GameOver } from "./gameObjects/gameOver.js";
+import { GameWon } from "./gameObjects/gameWon.js";
+import { Menu } from "./gameObjects/menu.js";
+
+let gameOverScreen = new GameOver(0, 0,global.canvas.width, global.canvas.height);
+let gameWonScreen = new GameWon(0, 0,global.canvas.width, global.canvas.height);
+let menuScreen = new Menu(0, 0,global.canvas.width, global.canvas.height);
 
 function gameLoop(totalTime) {
     global.deltaTime = totalTime - global.previousTotalTime;
     global.previousTotalTime = totalTime;
     global.deltaTime /= 1000;
 
-
+    
     global.ctx.clearRect(0, 0, global.canvas.width, global.canvas.height);
 
-    for (let i = 0; i < global.allGameObjects.length; i++) {  
-        let currentGameobject = global.allGameObjects[i];
-        if (currentGameobject.active == false) {
-            continue;
-        }
-        currentGameobject.storePreviousPosition();
-        currentGameobject.update();
-        global.checkCollisionWithAnyObject(currentGameobject);
-        currentGameobject.draw();
+    switch (global.gameState){
+        case global.STATES.MENU:
+            menuScreen.draw();
+            break;
+        case global.STATES.PLAYING:
+            for (let i = 0; i < global.allGameObjects.length; i++) {  
+                let currentGameobject = global.allGameObjects[i];
+                if (currentGameobject.active == false) {
+                    continue;
+                }
+                currentGameobject.storePreviousPosition();
+                currentGameobject.update();
+                global.checkCollisionWithAnyObject(currentGameobject);
+                currentGameobject.draw();
+            }
+            break;
+
+        case global.STATES.GAMEOVER:
+            gameOverScreen.draw();
+            break;
+
+        case global.STATES.GAMEWON:
+            gameWonScreen.draw();
+            
+            break;
+
     }
 
     requestAnimationFrame(gameLoop);
 }
 
+
+function resetGame() {
+    global.allGameObjects = [];
+    global.bonesCollected = 5;
+    global.previousTotalTime = 0;
+    global.deltaTime = 0;
+    intializeGame();
+    global.playerFigure.score = 0;
+    global.playerFigure.LifeCounter = 3;
+
+    global.playerFigure.startX = global.playerFigure.x;
+    global.playerFigure.startY = global.playerFigure.y;
+
+
+
+    for (let i = 0; i < global.allGameObjects.length; i++) {  
+        let currentGameobject = global.allGameObjects[i];
+            if (currentGameobject.name == "Bone") {
+                global.allGameObjects[i].active = true;
+            }
+        }
+
+    global.gameState = global.STATES.PLAYING;
+
+}
+
+function clickButtons(eventInformation) {
+    const key = eventInformation.key;
+
+    if(key === 'Enter') {
+        if(global.gameState === global.STATES.MENU){
+            resetGame();
+        } 
+    }
+    if(key === ' ') {
+        if(global.gameState === global.STATES.GAMEOVER || 
+            global.gameState === global.STATES.GAMEWON
+        ){
+            global.gameState = global.STATES.MENU;;
+        }
+    }
+
+}
+
 function setVelocity(eventInformation) {
+    // if were not playing, no movement
+    if (global.gameState !== global.STATES.PLAYING) {
+        return;
+    }
     switch (eventInformation.key) {
         case "d":
             // if("d" && global.playerFigure.x < 500 ){
@@ -52,9 +124,10 @@ function setVelocity(eventInformation) {
             // }
             break;
         case "w":
-            global.playerFigure.yVelocity = -2000
+            global.playerFigure.yVelocity = -1400;
             break;
     }
+
 }
 
 function clearVelocity(eventInformation) {
@@ -75,8 +148,12 @@ function clearVelocity(eventInformation) {
 }
 
 
+
+
 function intializeGame() { 
-    global.playerFigure = new Dog(50, 950, 30, 30);
+    global.gameState = global.STATES.PLAYING;
+
+    global.playerFigure = new Dog(30, 500, 30, 30);
     global.playerFigure.startX = global.playerFigure.x;
     global.playerFigure.startY = global.playerFigure.y;
     
@@ -85,21 +162,27 @@ function intializeGame() {
     let grassWidth = global.canvas.width;
     let grassHeight = global.canvas.height;
     let grassY  = global.playerFigure.y + global.playerFigure.height;
-    let grass = new Grass(0, grassY, grassWidth, grassHeight);
-    let platform = new Platform(300, grassY - 200, 100, 50);
-   
-    let platform2 = new Platform(600, grassY - 150, 50, 31);
-    let platform3 = new Platform(800, grassY - 100, 50, 20);
+    new Platform(0, grassY, grassWidth, grassHeight);
+
+    let platform = new Platform(90, grassY - 90, 100, 50);
+    let bone = new Bone(130, grassY - 250, 20, 20);
+
+    let platform1 = new Platform(250, grassY - 180, 100, 50);
+    let bone1 = new Bone(210, grassY - 50, 20, 20);
+    let enemy = new Enemy(360, grassY - 40, 40, 40);
+
+    let platform2 = new Platform(425, grassY - 350, 50, 50);
     
-    let platform5 = new Platform(1500, grassY - 200, 50, 20);
-    let bone = new Bone(350, grassY - 300, 20, 20);
-    let bone1 = new Bone(620, grassY - 180, 20, 20);
-    let bone2 = new Bone(1010, grassY - 50, 20, 20);
-    let bone3 = new Bone(1450, grassY - 300, 20, 20);
-    let bone4 = new Bone(2000, grassY - 100, 20, 20);
+    let platform3 = new Platform(525, grassY - 325, 50, 50);
     
-    let enemy = new Enemy(1000, grassY - 50, 50, 50);
-    let enemy1 = new Enemy(500, grassY - 50, 50, 50);
+    
+    let bone2 = new Bone(280, grassY - 400, 20, 20);
+    // let bone3 = new Bone(1450, grassY - 300, 20, 20);
+    // let bone4 = new Bone(2000, grassY - 100, 20, 20);
+    let enemy1 = new Enemy(200, grassY - 50, 40, 40);
+    
+    
+    
 
     let scoreBoard = new ScoreCounter(10, 50, 300, 100);
     scoreBoard.text = `Bones Collected:`
@@ -109,12 +192,9 @@ function intializeGame() {
     lifeCount.text = `Lives left:`
     lifeCount.linkedPlayerObject = global.playerFigure;
     
-    
- 
-    
 }
-
-intializeGame();
+// intializeGame();
 requestAnimationFrame(gameLoop);
 document.addEventListener("keyup", clearVelocity);
 document.addEventListener("keydown", setVelocity);
+document.addEventListener("keydown", clickButtons);

@@ -1,14 +1,16 @@
 #gameContainer {
-    position: absolute;
-    /* width: ; /* change according to your game 
-    height: 100%; change according to your game */
+  display: block;
+  /* justify-content: center;
+  align-items: center; */
+  height: 100vh;
 }
 
-/* #canvas {
-    position: absolute;
-    left: 0;
-    top: 0;
-} */
+ #canvas {
+   width: 100vw;
+   height: auto;
+   max-height: 100vh;
+   display: block;
+} 
 
 
 /* #background {

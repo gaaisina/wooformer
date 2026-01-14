@@ -22,18 +22,17 @@ class BaseGameObject {
         this.previousY = this.y;
   }
 
-    // previousX = 0;
-    // previousY = 0;
 
 
-    // animationData = {
-    //     animationSprites: [],
-    //     timePerSprite: 0.08,
-    //     currentSpriteElapsedTime: 0,
-    //     currentSpriteIndex: 0,
-    //     firstSpriteIndex: 0,
-    //     lastSpriteIndex: 0
-    // };
+
+    animationData = {
+        animationSprites: [],
+        timePerSprite: 0.08,
+        currentSpriteElapsedTime: 0,
+        currentSpriteIndex: 0,
+        firstSpriteIndex: 0,
+        lastSpriteIndex: 0
+    };
 
     getBoxBounds = function () {
         let bounds = {
@@ -51,10 +50,10 @@ class BaseGameObject {
     update = function () {
     }
 
-    draw = function () {
-        let nextSpriteIndex = this.getNextSpriteIndex();
-        global.ctx.drawImage(this.animationData.animationSprites[nextSpriteIndex], this.x, this.y, this.width, this.height);
-    }
+    // draw = function () {
+    //     let nextSpriteIndex = this.getNextSpriteIndex();
+    //     global.ctx.drawImage(this.animationData.animationSprites[nextSpriteIndex], this.x, this.y, this.width, this.height);
+    // }
 
     // getNextSpriteIndex = function () {
     //     let nextSpriteIndex = this.animationData.currentSpriteIndex;
@@ -72,13 +71,13 @@ class BaseGameObject {
     //     return nextSpriteIndex;
     // }
 
-    // loadImages = function (imagePaths) {
-    //     for (let i = 0; i < imagePaths.length; i++) {
-    //         let image = new Image();
-    //         image.src = imagePaths[i];
-    //         this.animationData.animationSprites.push(image);
-    //     }
-    // }
+    loadImages = function (imagePaths) {
+        for (let i = 0; i < imagePaths.length; i++) {
+            let image = new Image();
+            image.src = imagePaths[i];
+            this.animationData.animationSprites.push(image);
+        }
+    }
 
     // setAnimation = function (firstSpriteIndex, lastSpriteIndex) {
     //     this.animationData.firstSpriteIndex = firstSpriteIndex;
