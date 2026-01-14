@@ -88,7 +88,7 @@ function intializeGame() {
     let grass = new Grass(0, grassY, grassWidth, grassHeight);
     let platform = new Platform(300, grassY - 200, 100, 50);
    
-    let platform2 = new Platform(600, grassY - 150, 50, 20);
+    let platform2 = new Platform(600, grassY - 150, 50, 31);
     let platform3 = new Platform(800, grassY - 100, 50, 20);
     
     let platform5 = new Platform(1500, grassY - 200, 50, 20);
