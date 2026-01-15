@@ -11,9 +11,9 @@ import { GameOver } from "./gameObjects/gameOver.js";
 import { GameWon } from "./gameObjects/gameWon.js";
 import { Menu } from "./gameObjects/menu.js";
 
-let gameOverScreen = new GameOver(0, 0,global.canvas.width, global.canvas.height);
-let gameWonScreen = new GameWon(0, 0,global.canvas.width, global.canvas.height);
-let menuScreen = new Menu(0, 0,global.canvas.width, global.canvas.height);
+let gameOverScreen = new GameOver;
+let gameWonScreen = new GameWon;
+let menuScreen = new Menu;
 
 function gameLoop(totalTime) {
     global.deltaTime = totalTime - global.previousTotalTime;
@@ -59,28 +59,10 @@ function resetGame() {
 
     global.allGameObjects = [];
     global.bonesCollected = 8;
-    global.previousTotalTime = 0;
     global.deltaTime = 0;
-   
-    
-    
-   
-   
-  
 
-
-    // for (let i = 0; i < global.allGameObjects.length; i++) {  
-    //     let currentGameobject = global.allGameObjects[i];
-    //         if (currentGameobject.name == "Bone") {
-    //             global.allGameObjects[i].active = true;
-    //         }
-    //     }
     intializeGame();
 
-    // global.playerFigure.x = global.playerFigure.startX;
-    // global.playerFigure.y = global.playerFigure.startY;
-    // global.gameState = global.STATES.PLAYING;
-         
 }
 
 function clickButtons(eventInformation) {
@@ -88,7 +70,7 @@ function clickButtons(eventInformation) {
 
     if(key === 'Enter') {
         if(global.gameState === global.STATES.MENU){
-            resetGame();
+            intializeGame();
            
         } 
     }
@@ -100,6 +82,7 @@ function clickButtons(eventInformation) {
     
         } if(global.gameState === global.STATES.GAMEWON){
             global.gameState = global.STATES.MENU;
+            resetGame();
         } 
     }
 
@@ -155,18 +138,16 @@ function intializeGame() {
     global.gameState = global.STATES.PLAYING;
 
     global.playerFigure = new Dog(30, 500, 30, 30);
-    global.playerFigure.startX = global.playerFigure.x;
-    global.playerFigure.startY = global.playerFigure.y;
-    console.log(global.playerFigure.startY)
-    console.log(global.playerFigure.y)
+    // global.playerFigure.startX = global.playerFigure.x;
+    // global.playerFigure.startY = global.playerFigure.y;
+    
     
     // global.playerFigure.useImagesAsSpritesheet(9, 4);
   
-    let grassWidth = global.canvas.width;
     let grassY  = global.playerFigure.y + global.playerFigure.height;
     
     // want to make a row of images, better with css or js
-    let grass = new Platform(0, global.canvas.height-50, grassWidth, 50, );
+    let grass = new Platform(0, global.canvas.height-50, global.canvas.width, 50, );
     let platform = new Platform(130, grassY - 50, 50, 50,);
     let platform12 = new Platform(80, grassY - 50, 50, 50, );
     let bone = new Bone(130, grassY - 250, Bone.width, Bone.height, );
