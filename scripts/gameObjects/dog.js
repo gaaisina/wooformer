@@ -17,7 +17,7 @@ class Dog extends BaseGameObject {
         this.x += this.xVelocity * global.deltaTime;
         this.y += this.yVelocity * global.deltaTime;
         // assume dog is in the air; if it collides wiht something it will set ut back to true
-        this.onGround = true;
+        this.onGround = false;
         // apply gravity, if ts not onGround
         this.yVelocity += this.gravity * global.deltaTime
         
@@ -101,8 +101,9 @@ class Dog extends BaseGameObject {
                         global.gameState = global.STATES.GAMEWON;
 
                 }
-                    }
             }
+        }
+        
     }
 
     
