@@ -6,7 +6,7 @@ import { BaseGameObject } from "./baseGameObject.js";
 class Enemy extends BaseGameObject {
     name = "Enemy";
     yMin = this.y;
-    yMax = this.yMin - 250;
+    yMax = this.yMin - 200;
 
     update = function () {
         this.storePreviousPosition();
@@ -34,13 +34,6 @@ class Enemy extends BaseGameObject {
                 collidingObject.lifeCounter = 3;
                 global.gameState = global.STATES.GAMEOVER;
 
-                // iterate through the array oif all objects and replace the inactive bones with active to see them again
-                // for (let i = 0; i < global.allGameObjects.length; i++) {  
-                //     let currentGameobject = global.allGameObjects[i];
-                //     if (currentGameobject.name == "Bone") {
-                //         global.allGameObjects[i].active = true;
-                //     }
-                // }
             }
         } 
     };

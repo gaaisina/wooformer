@@ -1,19 +1,19 @@
 import { BaseGameObject } from "./baseGameObject.js";
 import { global } from "../global.js";
+import { Platform } from "./platform.js";
 class Dog extends BaseGameObject {
     name = 'Dog';
     
     gravity = 3000; // added gravity
     active = true;
-    groundLevel = global.canvas.height - 100;
-    y = this.groundLevel; // delete later
     onGround = false;
     score = 0;
     lifeCounter = 3;
-    
+
     update = function() {
-        let canvasBounds = global.getCanvasBounds();
-        let playerBounds = this.getBoxBounds();
+        const canvasBounds = global.getCanvasBounds();
+        const playerBounds = this.getBoxBounds();
+        const platformBounds = Platform
         //move
         this.x += this.xVelocity * global.deltaTime;
         this.y += this.yVelocity * global.deltaTime;
@@ -22,13 +22,13 @@ class Dog extends BaseGameObject {
         // apply gravity, if ts not onGround
         this.yVelocity += this.gravity * global.deltaTime
         
-        if(this.y >= this.groundLevel){
-            this.y = this.groundLevel;
-            this.yVelocity = 0;
-            this.onGround = true;
-        } 
+        
 
-    
+        if(playerBounds.top < canvasBounds.top){
+            this.y = canvasBounds.top;
+            this.yVelocity = 0;
+            
+        } 
 
         if (playerBounds.left < canvasBounds.left) {
             this.x = canvasBounds.left;
@@ -36,11 +36,13 @@ class Dog extends BaseGameObject {
             
         }
 
-        // else if (playerBounds.right >= 400) {
-        //     // this.x = canvasBounds.right;
-        //     this.xVelocity = 0;
-        // }
-        
+        if (playerBounds.right > canvasBounds.right) {
+            this.x = canvasBounds.right - this.width;
+            this.xVelocity = 0;
+            
+        }
+
+
         
     }
 
@@ -66,29 +68,32 @@ class Dog extends BaseGameObject {
                 // Resolve collision on the axis with smallest overlap
                 if (minOverlapX < minOverlapY) {
     
-                    // Horizontal collision
+                        // Horizontal collision
                     if (overlapLeft < overlapRight) {
                         this.x = platformBounds.left - this.width;
                     } else {
                         this.x = platformBounds.right;
                     }
                         this.xVelocity = 0;
-                } else {
+                    } else {
                     
-                    // Vertical collision
+                        // Vertical collision
                     if (overlapTop < overlapBottom ) {
 
-                    // Collision from top (player landing on platform)
-                    this.y = platformBounds.top - this.height;
-                    this.yVelocity = 0;
-                    this.onGround = true;
-                    } else if(overlapBottom < platformBounds.bottom){
-                    // Collision from bottom (player hitting platform from below)
-                    this.y = platformBounds.bottom;
-                    this.yVelocity += this.gravity * global.deltaTime;
-                    }   
+                        // Collision from top (player landing on platform)
+                        this.y = platformBounds.top - this.height;
+                        this.yVelocity = 0;
+                        this.onGround = true;
+                    } else if(overlapBottom < overlapTop){
+                        // Collision from bottom (player hitting platform from below)
+                        this.y = platformBounds.bottom += .1;
+                        this.yVelocity = 0;
+                        
+                    }  
                 } 
-            }else if (collisionObject.name == "Bone") {
+            } 
+
+            else if (collisionObject.name == "Bone") {
             
                     this.score++;
                     collisionObject.active = false;

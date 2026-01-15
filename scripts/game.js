@@ -2,7 +2,7 @@ import { global } from "./global.js";
 import { Dog } from "./gameObjects/dog.js";
 import { BaseGameObject } from "./gameObjects/baseGameObject.js";
 import { Platform } from "./gameObjects/platform.js";
-import { Grass } from "./gameObjects/grass.js";
+
 import { Bone } from "./gameObjects/bone.js";
 import { Enemy } from "./gameObjects/enemy.js";
 import { ScoreCounter } from "./gameObjects/scoreCounter.js";
@@ -57,7 +57,7 @@ function gameLoop(totalTime) {
 
 function resetGame() {
     global.allGameObjects = [];
-    global.bonesCollected = 5;
+    global.bonesCollected = 8;
     global.previousTotalTime = 0;
     global.deltaTime = 0;
     intializeGame();
@@ -105,26 +105,18 @@ function setVelocity(eventInformation) {
     }
     switch (eventInformation.key) {
         case "d":
-            // if("d" && global.playerFigure.x < 500 ){
+            
             global.playerFigure.xVelocity = 200;
-            // global.worldScrollSpeed = 0;
-            // } else {
-            //     global.playerFigure.xVelocity = 0;
-            //     // global.worldScrollSpeed = 100;
-                
-            // }
+          
     
             break;
         case "a":
-            // if("a" && global.playerFigure.x > 100 ){
+           
             global.playerFigure.xVelocity = -200;
-            // } else {
-            //     global.playerFigure.xVelocity = 0;
-            //     // global.worldScrollSpeed = -100;
-            // }
+            
             break;
         case "w":
-            global.playerFigure.yVelocity = -1400;
+            global.playerFigure.yVelocity = -1300;
             break;
     }
 
@@ -134,23 +126,29 @@ function clearVelocity(eventInformation) {
     switch (eventInformation.key) {
         case "d":
            global.playerFigure.xVelocity = 0;
-        //    global.worldScrollSpeed = 0;
+      
             break;
         case "a":
             global.playerFigure.xVelocity = 0;
-            // global.worldScrollSpeed = 0;
+            
 
             break;
         case "w":
-           
+
             break;
     }
 }
 
 
 
+let imagePathsDog = [];
+let imagePathsBone = [];
+let imagePathsPlatform = [];
+let imagePathsEnemy = [];
+
 
 function intializeGame() { 
+  
     global.gameState = global.STATES.PLAYING;
 
     global.playerFigure = new Dog(30, 500, 30, 30);
@@ -161,9 +159,22 @@ function intializeGame() {
   
     let grassWidth = global.canvas.width;
     let grassY  = global.playerFigure.y + global.playerFigure.height;
-    new Grass(0, grassY, grassWidth, 50);
+    
+    // new Grass(0, grassY, grassWidth, 50);
+        // for (let y = 0; y < global.canvas.width; y + 50) {
+        // // first loop goes through the outer arrays
+        // // the second loop goes through the all elements of each array. Thats why we have outer at y, and inner at x
+        //     let grass = new Platform(0, global.canvas.height-50, 50, 50);
+        //     } 
 
-    let platform = new Platform(90, grassY - 70, 100, 50);
+        // if(Platform.x + Platform.width < global.canvas.width) {
+        //     Platform.x += 50;
+        //     let grass = new Platform(Platform.x, global.canvas.height-50, 50, 50);
+
+        // }
+    
+    let grass = new Platform(0, global.canvas.height-50, grassWidth, 50);
+    let platform = new Platform(90, grassY - 50, 100, 50);
     let bone = new Bone(130, grassY - 250, Bone.width, Bone.height);
     let bone1 = new Bone(210, grassY - 40, Bone.width, Bone.height);
     
@@ -186,10 +197,10 @@ function intializeGame() {
     let bone5 = new Bone(850, grassY - 70, Bone.width, Bone.height);
     let platform8 = new Platform(930, grassY - 220, 50, 50);
     let platform9 = new Platform(1050, grassY - 360, 50, 50);
-    let bone6 = new Bone(980, grassY - 300, Bone.width, Bone.height);
-    let enemy2 = new Enemy(985, grassY - 140, 40, 40);
-    let platform10 = new Platform(1150, grassY - 480, 50, 50);
-    let bone7 = new Bone(1155, grassY - 510, Bone.width, Bone.height);
+    let bone6 = new Bone(980, grassY - 400, Bone.width, Bone.height);
+    let enemy2 = new Enemy(985, grassY - 40, 40, 40);
+    let platform10 = new Platform(1150, grassY - 440, 50, 50);
+    let bone7 = new Bone(1180, grassY - 470, Bone.width, Bone.height);
 
     
 

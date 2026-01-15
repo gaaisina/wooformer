@@ -50,26 +50,26 @@ class BaseGameObject {
     update = function () {
     }
 
-    // draw = function () {
-    //     let nextSpriteIndex = this.getNextSpriteIndex();
-    //     global.ctx.drawImage(this.animationData.animationSprites[nextSpriteIndex], this.x, this.y, this.width, this.height);
-    // }
+    draw = function () {
+        let nextSpriteIndex = this.getNextSpriteIndex();
+        global.ctx.drawImage(this.animationData.animationSprites[nextSpriteIndex], this.x, this.y, this.width, this.height);
+    }
 
-    // getNextSpriteIndex = function () {
-    //     let nextSpriteIndex = this.animationData.currentSpriteIndex;
+    getNextSpriteIndex = function () {
+        let nextSpriteIndex = this.animationData.currentSpriteIndex;
         
-    //     this.animationData.currentSpriteElapsedTime += global.deltaTime;
+        this.animationData.currentSpriteElapsedTime += global.deltaTime;
         
-    //     if (this.animationData.currentSpriteElapsedTime >= this.animationData.timePerSprite) {
-    //         this.animationData.currentSpriteIndex++;
-    //         if (this.animationData.currentSpriteIndex > this.animationData.lastSpriteIndex) {
-    //             this.animationData.currentSpriteIndex = this.animationData.firstSpriteIndex;
-    //         }
-    //         this.animationData.currentSpriteElapsedTime = 0;
-    //     }
+        if (this.animationData.currentSpriteElapsedTime >= this.animationData.timePerSprite) {
+            this.animationData.currentSpriteIndex++;
+            if (this.animationData.currentSpriteIndex > this.animationData.lastSpriteIndex) {
+                this.animationData.currentSpriteIndex = this.animationData.firstSpriteIndex;
+            }
+            this.animationData.currentSpriteElapsedTime = 0;
+        }
 
-    //     return nextSpriteIndex;
-    // }
+        return nextSpriteIndex;
+    }
 
     loadImages = function (imagePaths) {
         for (let i = 0; i < imagePaths.length; i++) {
@@ -79,70 +79,70 @@ class BaseGameObject {
         }
     }
 
-    // setAnimation = function (firstSpriteIndex, lastSpriteIndex) {
-    //     this.animationData.firstSpriteIndex = firstSpriteIndex;
-    //     this.animationData.lastSpriteIndex = lastSpriteIndex;
-    //     this.animationData.currentSpriteIndex = firstSpriteIndex;
-    // }
+    setAnimation = function (firstSpriteIndex, lastSpriteIndex) {
+        this.animationData.firstSpriteIndex = firstSpriteIndex;
+        this.animationData.lastSpriteIndex = lastSpriteIndex;
+        this.animationData.currentSpriteIndex = firstSpriteIndex;
+    }
 
-    // useImagesAsSpritesheet = function (cols, rows) {
-    //     const that = this;
-    //     const totalSprites = cols * rows;
-    //     const allSprites = this.animationData.animationSprites.length * totalSprites;
-    //     const originalSprites = this.animationData.animationSprites.slice();
-    //     this.animationData.animationSprites = Array.from({ length: allSprites }, () => new Image());
+    useImagesAsSpritesheet = function (cols, rows) {
+        const that = this;
+        const totalSprites = cols * rows;
+        const allSprites = this.animationData.animationSprites.length * totalSprites;
+        const originalSprites = this.animationData.animationSprites.slice();
+        this.animationData.animationSprites = Array.from({ length: allSprites }, () => new Image());
 
-    //     for (var i = 0; i < originalSprites.length; i++){
-    //         let currentImage = originalSprites[i];
-    //         if (currentImage.complete && currentImage.naturalWidth !== 0) {
-    //         // already loaded
-    //             loaded.call(currentImage, totalSprites * i );
-    //         } else {
-    //             currentImage.onload = function () {
-    //                 let spriteIndex = totalSprites * i;
-    //                 return function () {
-    //                     loaded.call(this, spriteIndex);
-    //                 };
-    //             }();
-    //         }
-    //     }
+        for (var i = 0; i < originalSprites.length; i++){
+            let currentImage = originalSprites[i];
+            if (currentImage.complete && currentImage.naturalWidth !== 0) {
+            // already loaded
+                loaded.call(currentImage, totalSprites * i );
+            } else {
+                currentImage.onload = function () {
+                    let spriteIndex = totalSprites * i;
+                    return function () {
+                        loaded.call(this, spriteIndex);
+                    };
+                }();
+            }
+        }
         
-    //     let loaded = function (spriteIndexOffset) {
-    //         const spritesheetWidth = this.width;
-    //         const spritesheetHeight = this.height;
-    //         const singleSpriteWidth = Math.floor(spritesheetWidth / cols);
-    //         const singleSpriteHeight = Math.floor(spritesheetHeight / rows);
+        let loaded = function (spriteIndexOffset) {
+            const spritesheetWidth = this.width;
+            const spritesheetHeight = this.height;
+            const singleSpriteWidth = Math.floor(spritesheetWidth / cols);
+            const singleSpriteHeight = Math.floor(spritesheetHeight / rows);
 
-    //         // Create a temporary canvas to extract sprites from the spritesheet
-    //         const tempSpritesheetCanvas = document.createElement("canvas");
-    //         const tempSpritesheetCtx = tempSpritesheetCanvas.getContext("2d");
-    //         tempSpritesheetCanvas.width = singleSpriteWidth;
-    //         tempSpritesheetCanvas.height = singleSpriteHeight;
+            // Create a temporary canvas to extract sprites from the spritesheet
+            const tempSpritesheetCanvas = document.createElement("canvas");
+            const tempSpritesheetCtx = tempSpritesheetCanvas.getContext("2d");
+            tempSpritesheetCanvas.width = singleSpriteWidth;
+            tempSpritesheetCanvas.height = singleSpriteHeight;
 
-    //         // Loop through each sprite's row and column position
-    //         for (let row = 0; row < rows; row++) {
-    //             for (let col = 0; col < cols; col++) {
-    //                 // Clear the temporary canvas and draw the specific sprite region from the spritesheet
-    //                 tempSpritesheetCtx.clearRect(0, 0, singleSpriteWidth, singleSpriteHeight);
-    //                 tempSpritesheetCtx.drawImage(
-    //                     this,
-    //                     col * singleSpriteWidth,
-    //                     row * singleSpriteHeight,
-    //                     singleSpriteWidth,
-    //                     singleSpriteHeight,
-    //                     0,
-    //                     0,
-    //                     singleSpriteWidth,
-    //                     singleSpriteHeight
-    //                 );
+            // Loop through each sprite's row and column position
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    // Clear the temporary canvas and draw the specific sprite region from the spritesheet
+                    tempSpritesheetCtx.clearRect(0, 0, singleSpriteWidth, singleSpriteHeight);
+                    tempSpritesheetCtx.drawImage(
+                        this,
+                        col * singleSpriteWidth,
+                        row * singleSpriteHeight,
+                        singleSpriteWidth,
+                        singleSpriteHeight,
+                        0,
+                        0,
+                        singleSpriteWidth,
+                        singleSpriteHeight
+                    );
 
-    //                 // assign it to the corresponding Image object
-    //                 const index = row * cols + col;
-    //                 that.animationData.animationSprites[index + spriteIndexOffset].src = tempSpritesheetCanvas.toDataURL();
-    //             }
-    //         }
-    //     };
-    // }
+                    // assign it to the corresponding Image object
+                    const index = row * cols + col;
+                    that.animationData.animationSprites[index + spriteIndexOffset].src = tempSpritesheetCanvas.toDataURL();
+                }
+            }
+        };
+    }
 
 
 
