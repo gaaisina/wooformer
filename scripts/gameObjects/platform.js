@@ -11,7 +11,8 @@ class Platform extends BaseGameObject {
    
     draw = function () {
     
-    
+        // global.ctx.fillStyle = "#005500";
+        // global.ctx.fillRect(this.x, this.y, this.width, this.height);
         global.ctx.drawImage(this.platformImg, this.x, this.y, this.width, this.height)
         
 

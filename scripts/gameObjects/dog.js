@@ -3,9 +3,7 @@ import { global } from "../global.js";
 import { Platform } from "./platform.js";
 class Dog extends BaseGameObject {
     name = 'Dog';
-    
     gravity = 3000; // added gravity
-   
     onGround = false;
     score = 0;
     lifeCounter = 3;
