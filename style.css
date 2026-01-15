@@ -20,8 +20,17 @@
     position: absolute;
     left: 0;
     top: 0;
-    max-width:100% ; 
+    max-width:100%; 
     height: auto;
     /* background-image: url("../images/background.jpg");
     background-size: cover; */
+}
+
+#grass{
+  /* position: absolute;
+    left: 0;
+    top: 550px;
+    max-width:100%; 
+    height: auto; 
+ background-image:url("../images/platform.png") ; */
 }

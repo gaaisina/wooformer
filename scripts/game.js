@@ -61,11 +61,7 @@ function resetGame() {
     global.previousTotalTime = 0;
     global.deltaTime = 0;
     intializeGame();
-    global.playerFigure.score = 0;
-    global.playerFigure.LifeCounter = 3;
-
-    global.playerFigure.startX = global.playerFigure.x;
-    global.playerFigure.startY = global.playerFigure.y;
+   
 
 
 
@@ -89,11 +85,14 @@ function clickButtons(eventInformation) {
         } 
     }
     if(key === ' ') {
-        if(global.gameState === global.STATES.GAMEOVER || 
-            global.gameState === global.STATES.GAMEWON
+        if(global.gameState === global.STATES.GAMEOVER 
         ){
-            global.gameState = global.STATES.MENU;;
-        }
+            // global.gameState = global.STATES.MENU;
+            resetGame();
+    
+        } if(global.gameState === global.STATES.GAMEWON){
+            global.gameState = global.STATES.MENU;
+        } 
     }
 
 }
@@ -141,14 +140,14 @@ function clearVelocity(eventInformation) {
 
 
 
-let imagePathsDog = [];
-let imagePathsBone = [];
-let imagePathsPlatform = [];
-let imagePathsEnemy = [];
+// let imagePathsDog = [];
+// let imagePathsBone = [];
+// let imagePathsPlatform = [];
+// let imagePathsEnemy = [];
 
 
 function intializeGame() { 
-  
+   
     global.gameState = global.STATES.PLAYING;
 
     global.playerFigure = new Dog(30, 500, 30, 30);
@@ -160,27 +159,17 @@ function intializeGame() {
     let grassWidth = global.canvas.width;
     let grassY  = global.playerFigure.y + global.playerFigure.height;
     
-    // new Grass(0, grassY, grassWidth, 50);
-        // for (let y = 0; y < global.canvas.width; y + 50) {
-        // // first loop goes through the outer arrays
-        // // the second loop goes through the all elements of each array. Thats why we have outer at y, and inner at x
-        //     let grass = new Platform(0, global.canvas.height-50, 50, 50);
-        //     } 
-
-        // if(Platform.x + Platform.width < global.canvas.width) {
-        //     Platform.x += 50;
-        //     let grass = new Platform(Platform.x, global.canvas.height-50, 50, 50);
-
-        // }
-    
-    let grass = new Platform(0, global.canvas.height-50, grassWidth, 50);
-    let platform = new Platform(90, grassY - 50, 100, 50);
+    // want to make a row of images, better with css or js
+    // let grass = new Platform(0, global.canvas.height-50, grassWidth, 50);
+    let platform = new Platform(130, grassY - 50, 50, 50);
+    let platform12 = new Platform(80, grassY - 50, 50, 50);
     let bone = new Bone(130, grassY - 250, Bone.width, Bone.height);
     let bone1 = new Bone(210, grassY - 40, Bone.width, Bone.height);
     
     let enemy = new Enemy(200, grassY - 50, 40, 40);
 
-    let platform1 = new Platform(250, grassY - 180, 100, 50);
+    let platform1 = new Platform(250, grassY - 180, 50, 50);
+    let platform13 = new Platform(300, grassY - 180, 50, 50);
     let platform2 = new Platform(425, grassY - 350, 50, 50);
     
     let platform3 = new Platform(550, grassY - 325, 50, 50);

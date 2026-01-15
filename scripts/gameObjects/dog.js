@@ -5,20 +5,21 @@ class Dog extends BaseGameObject {
     name = 'Dog';
     
     gravity = 3000; // added gravity
-    active = true;
+   
     onGround = false;
     score = 0;
     lifeCounter = 3;
 
     update = function() {
+        
         const canvasBounds = global.getCanvasBounds();
         const playerBounds = this.getBoxBounds();
-        const platformBounds = Platform
+        // const platformBounds = Platform
         //move
         this.x += this.xVelocity * global.deltaTime;
         this.y += this.yVelocity * global.deltaTime;
         // assume dog is in the air; if it collides wiht something it will set ut back to true
-        this.onGround = false
+        this.onGround = true;
         // apply gravity, if ts not onGround
         this.yVelocity += this.gravity * global.deltaTime
         
