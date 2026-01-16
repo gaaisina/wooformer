@@ -80,7 +80,7 @@ function clickButtons(eventInformation) {
         if(global.gameState === global.STATES.GAMEOVER 
         ){
             global.gameState = global.STATES.MENU;
-            resetGame();
+            // resetGame();
     
         } if(global.gameState === global.STATES.GAMEWON){
             global.gameState = global.STATES.MENU;
@@ -158,8 +158,8 @@ function intializeGame() {
     
     let enemy = new Enemy(195, grassY-50, 50, 50, );
 
-    let platform1 = new Platform(250, grassY - 190, 60, 60, );
-    let platform13 = new Platform(300, grassY - 190, 60, 60, );
+    let platform1 = new Platform(250, grassY - 190, 60, 60 );
+    let platform13 = new Platform(300, grassY - 190, 60, 60 );
     let platform2 = new Platform(425, grassY - 360, 60, 60, );
     
     let platform3 = new Platform(550, grassY - 355, 60, 60 );
@@ -168,10 +168,10 @@ function intializeGame() {
     let bone4 = new Bone(425, grassY - 100, 25, 25 );
     let enemy1 = new Enemy(500, grassY - 150, 40, 40, );
 
-    let platform4 = new Platform(400, grassY - 60, 60, 60,);
-    let platform5 = new Platform(450, grassY - 60, 60, 60, );
-    let platform6 = new Platform(700, grassY - 130, 60, 60, );
-    let platform7 = new Platform(880, grassY - 230, 60, 60, );
+    let platform4 = new Platform(400, grassY - 60, 60, 60);
+    let platform5 = new Platform(460, grassY - 60, 60, 60 );
+    let platform6 = new Platform(700, grassY - 130, 60, 60 );
+    let platform7 = new Platform(880, grassY - 230, 60, 60 );
     
     let bone5 = new Bone(850, grassY - 70, 25, 25 );
     let platform8 = new Platform(930, grassY - 230, 60, 60, );
