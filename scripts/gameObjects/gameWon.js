@@ -4,8 +4,8 @@ class GameWon {
     draw = function () {
 
     
-            // global.ctx.fillStyle = "white";
-            // global.ctx.fillRect(0, 0,global.canvas.width, global.canvas.height);
+            global.ctx.fillStyle = "#f3a4a4";
+            global.ctx.fillRect(0, 0,global.canvas.width, global.canvas.height);
             global.ctx.fillStyle = "black";
             global.ctx.font = " bold 50px sans-serif";
             global.ctx.fillText(`You collected all the bones!Good job!`, global.canvas.width / 2 - 450, 200);

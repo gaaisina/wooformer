@@ -6,8 +6,8 @@ class GameOver {
     draw = function () {
 
     
-            // global.ctx.fillStyle = "white";
-            // global.ctx.fillRect(0, 0,global.canvas.width, global.canvas.height);
+            global.ctx.fillStyle = "#a4caf3";
+            global.ctx.fillRect(0, 0,global.canvas.width, global.canvas.height);
             global.ctx.fillStyle = "black";
             global.ctx.font = " bold 50px sans-serif";
             global.ctx.fillText(`Ooops, you lost all lives!`, global.canvas.width / 2 - 350, 200 );

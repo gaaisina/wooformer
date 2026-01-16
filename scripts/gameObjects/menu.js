@@ -8,7 +8,7 @@ class Menu {
     
             
             global.ctx.fillStyle = "beige";
-            global.ctx.fillRect(this.x, this.y,this.width, this.height);
+            global.ctx.fillRect(0, 0,global.canvas.width, global.canvas.height);
             global.ctx.fillStyle = "black";
             global.ctx.font = " bold 50px sans-serif";
             global.ctx.fillText(`Wooformer`, global.canvas.width / 2 - 150, 200 );

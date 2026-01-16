@@ -153,7 +153,7 @@ function intializeGame() {
 
     let platform = new Platform(130, grassY - 50, 50, 50,);
     let platform12 = new Platform(80, grassY - 50, 50, 50, );
-    let bone = new Bone(130, grassY - 250, Bone.width, Bone.height);
+    let bone = new Bone(130, grassY - 250, 25, 25);
     let bone1 = new Bone(210, grassY - 40, 25, 25 );
     
     let enemy = new Enemy(200, grassY - 50, 40, 40, );
@@ -190,9 +190,9 @@ function intializeGame() {
     let lifeCount = new LifeCounter(10, 100, 300, 100 );
     lifeCount.text = `Lives left:`
     lifeCount.linkedPlayerObject = global.playerFigure;
-    
-}
-// intializeGame();
+}  
+
+
 requestAnimationFrame(gameLoop);
 document.addEventListener("keyup", clearVelocity);
 document.addEventListener("keydown", setVelocity);

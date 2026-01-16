@@ -15,7 +15,7 @@ class Bone extends BaseGameObject {
         // animation
         this.currentAnimation = "bone";
         this.frameIndex  = 0;
-        this.frameRate = 6;
+        this.frameRate = 10;
         this.animations = {
             bone: { image: this.boneImg, 
                     frameCount: 6, 
@@ -41,8 +41,7 @@ class Bone extends BaseGameObject {
         const sourceX = this.frameIndex * this.animations.bone.frameWidth;
         
         global.ctx.drawImage(this.animations.bone.image, sourceX, 0, this.animations.bone.frameWidth, this.animations.bone.frameHeight, this.x, this.y, this.width, this.height);
-        // global.ctx.fillStyle = "yellow";
-        // global.ctx.fillRect(this.x, this.y, this.width, this.height);
+        
 
     }
 }

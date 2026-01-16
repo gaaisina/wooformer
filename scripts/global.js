@@ -23,6 +23,7 @@ global.getCanvasBounds = function () {
         left: 0,
         right: this.canvas.width,
         top: 0, 
+        bottom: this.canvas.height,
             };
     return bounds;
 };
