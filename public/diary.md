@@ -1,5 +1,4 @@
 
-> 
 - Day 1. 12.01.2026.
 Today i started and wanted to set up as much basics as possible. 
 In the beginning it took me a very long time to decide whether i want to use the template or start the whole thing from scratch.
@@ -15,3 +14,7 @@ Finished the level set up, fixed the collison problem. But now there is another 
 It takes me so much time to fix little things its crazy. 
 Tomorrow I will start drawing the sprites, I'm expecting it to take me a very long time to implement them in the code,
 because I don't fully grasp the concept of doing it. 
+
+- Day 4. 15.01.2026
+Today I was still fixing collision porblems and other bugs. I had to sapend so much time on it, because my intial logic in the code was a bit wacky, 
+but now, finally, everything works. I also drew the platforms and added the images ot the game. Tomorrow I will start drawing the spritesheets.
