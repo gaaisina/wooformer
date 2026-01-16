@@ -18,3 +18,7 @@ because I don't fully grasp the concept of doing it.
 - Day 4. 15.01.2026
 Today I was still fixing collision porblems and other bugs. I had to sapend so much time on it, because my intial logic in the code was a bit wacky, 
 but now, finally, everything works. I also drew the platforms and added the images ot the game. Tomorrow I will start drawing the spritesheets.
+
+- Day 5. 16.01.2026
+Finally implemented the first animation today! It was actually manageable! 
+I will continue drawing the other sprites, and also will think of what i could add to the game.
