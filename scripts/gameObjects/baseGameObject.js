@@ -1,7 +1,7 @@
 import { global } from "../global.js"
 
 class BaseGameObject {
-      constructor (x, y, width, height, imagePaths) {
+      constructor (x, y, width, height) {
         this.x = x;
         this.y = y;
         this.previousX = this.x;

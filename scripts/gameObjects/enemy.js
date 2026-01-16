@@ -9,9 +9,8 @@ class Enemy extends BaseGameObject {
     constructor(x, y, width, height){
         super(x, y, width, height);
         this.yMin = this.y;
-        this.previousY = this.y;
         this.yMax = this.y - 200;
-        this.yVelocity =-200;
+        this.yVelocity = -200;
     }
 
 

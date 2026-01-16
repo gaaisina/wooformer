@@ -143,11 +143,12 @@ function intializeGame() {
     
     
     // global.playerFigure.useImagesAsSpritesheet(9, 4);
-  
+    // loop for creating grass
+    for( let x = 0; x < 1200; x += 50){
+        new Platform(x, global.canvas.height - 50, 50, 50, );
+    }
     let grassY  = global.playerFigure.y + global.playerFigure.height;
-    
-    // want to make a row of images, better with css or js
-    let grass = new Platform(0, global.canvas.height-50, global.canvas.width, 50, );
+
     let platform = new Platform(130, grassY - 50, 50, 50,);
     let platform12 = new Platform(80, grassY - 50, 50, 50, );
     let bone = new Bone(130, grassY - 250, Bone.width, Bone.height, );
