@@ -139,7 +139,7 @@ function intializeGame() {
    
     global.gameState = global.STATES.PLAYING;
 
-    global.playerFigure = new Dog(30, 500, 30, 30);
+    global.playerFigure = new Dog(30, 500, 40, 40);
     // global.playerFigure.startX = global.playerFigure.x;
     // global.playerFigure.startY = global.playerFigure.y;
     
@@ -147,47 +147,47 @@ function intializeGame() {
     // global.playerFigure.useImagesAsSpritesheet(9, 4);
     // loop for creating grass
     for( let x = 0; x < 1200; x += 50){
-        new Platform(x, global.canvas.height - 50, 50, 50, );
+        new Platform(x, global.canvas.height - 50, 60, 60 );
     }
     let grassY  = global.playerFigure.y + global.playerFigure.height;
 
-    let platform = new Platform(130, grassY - 50, 50, 50,);
-    let platform12 = new Platform(80, grassY - 50, 50, 50, );
+    let platform = new Platform(130, grassY - 60, 60, 60,);
+    let platform12 = new Platform(80, grassY - 60, 60, 60, );
     let bone = new Bone(130, grassY - 250, 25, 25);
-    let bone1 = new Bone(210, grassY - 40, 25, 25 );
+    let bone1 = new Bone(200, grassY - 40, 25, 25 );
     
-    let enemy = new Enemy(200, grassY - 50, 40, 40, );
+    let enemy = new Enemy(195, grassY-50, 50, 50, );
 
-    let platform1 = new Platform(250, grassY - 180, 50, 50, );
-    let platform13 = new Platform(300, grassY - 180, 50, 50, );
-    let platform2 = new Platform(425, grassY - 350, 50, 50, );
+    let platform1 = new Platform(250, grassY - 190, 60, 60, );
+    let platform13 = new Platform(300, grassY - 190, 60, 60, );
+    let platform2 = new Platform(425, grassY - 360, 60, 60, );
     
-    let platform3 = new Platform(550, grassY - 325, 50, 50, );
-    let bone2 = new Bone(280, grassY - 400, 25, 25 );
-    let bone3 = new Bone(560, grassY - 370, 25, 25 );
+    let platform3 = new Platform(550, grassY - 355, 60, 60 );
+    let bone2 = new Bone(280, grassY - 450, 25, 25 );
+    let bone3 = new Bone(560, grassY - 400, 25, 25 );
     let bone4 = new Bone(425, grassY - 100, 25, 25 );
-    let enemy1 = new Enemy(480, grassY - 140, 40, 40, );
+    let enemy1 = new Enemy(500, grassY - 150, 40, 40, );
 
-    let platform4 = new Platform(400, grassY - 50, 50, 50,);
-    let platform5 = new Platform(450, grassY - 50, 50, 50, );
-    let platform6 = new Platform(700, grassY - 120, 50, 50, );
-    let platform7 = new Platform(880, grassY - 220, 50, 50, );
+    let platform4 = new Platform(400, grassY - 60, 60, 60,);
+    let platform5 = new Platform(450, grassY - 60, 60, 60, );
+    let platform6 = new Platform(700, grassY - 130, 60, 60, );
+    let platform7 = new Platform(880, grassY - 230, 60, 60, );
     
     let bone5 = new Bone(850, grassY - 70, 25, 25 );
-    let platform8 = new Platform(930, grassY - 220, 50, 50, );
-    let platform9 = new Platform(1050, grassY - 360, 50, 50, );
+    let platform8 = new Platform(930, grassY - 230, 60, 60, );
+    let platform9 = new Platform(1050, grassY - 370, 60, 60, );
     let bone6 = new Bone(980, grassY - 400, 25, 25 );
-    let enemy2 = new Enemy(985, grassY - 40, 40, 40 );
-    let platform10 = new Platform(1150, grassY - 440, 50, 50 );
-    let bone7 = new Bone(1170, grassY - 470, 25, 25 );
+    let enemy2 = new Enemy(1000, grassY - 40, 40, 40 );
+    let platform10 = new Platform(1150, grassY - 450, 60, 60 );
+    let bone7 = new Bone(1160, grassY - 490, 25, 25 );
 
     
 
-    let scoreBoard = new ScoreCounter(10, 50, 300, 100 );
+    let scoreBoard = new ScoreCounter(10, 30, 300, 100 );
     scoreBoard.text = `Bones Collected:`
     scoreBoard.linkedPlayerObject = global.playerFigure;
 
-    let lifeCount = new LifeCounter(10, 100, 300, 100 );
+    let lifeCount = new LifeCounter(1050, 30, 300, 100 );
     lifeCount.text = `Lives left:`
     lifeCount.linkedPlayerObject = global.playerFigure;
 }  

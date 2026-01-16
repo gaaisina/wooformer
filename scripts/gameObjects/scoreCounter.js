@@ -9,8 +9,8 @@ class ScoreCounter extends BaseGameObject {
 
     draw = function () {
         
-        global.ctx.fillStyle = "black";
-        global.ctx.font = " bold 30px sans-serif";
+        global.ctx.fillStyle = "#358841";
+        global.ctx.font = " bold 20px sans-serif";
         global.ctx.fillText(this.text + ' ' +`${this.linkedPlayerObject.score}`+`/8`, this.x, this.y); // we pass the updated score variable that is in the pacman ibject,  we also write global, because the oacmnis in the global scope now
         
        

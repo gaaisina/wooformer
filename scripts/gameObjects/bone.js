@@ -7,20 +7,20 @@ class Bone extends BaseGameObject {
     constructor(x, y, width, height) {
         super(x, y, width, height);
         this.name = `Bone`;
-        this.width = 25;
-        this.height = 25;
+        this.width = 40;
+        this.height = 40;
         // image
         this.boneImg = new Image();
         this.boneImg.src = '../images/BoneSpritesheet.png';
         // animation
         this.currentAnimation = "bone";
         this.frameIndex  = 0;
-        this.frameRate = 10;
+        this.frameRate = 6;
         this.animations = {
             bone: { image: this.boneImg, 
                     frameCount: 6, 
-                    frameWidth: 29, 
-                    frameHeight: 29}
+                    frameWidth: 200, 
+                    frameHeight: 200}
             };
         this.animationTimer = 0;
         
