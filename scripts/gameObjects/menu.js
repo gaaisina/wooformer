@@ -6,6 +6,7 @@ class Menu {
     draw = function () {
 
     
+            
             global.ctx.fillStyle = "beige";
             global.ctx.fillRect(this.x, this.y,this.width, this.height);
             global.ctx.fillStyle = "black";
