@@ -109,6 +109,7 @@ function setVelocity(eventInformation) {
             break;
         case "w":
             global.playerFigure.yVelocity = -1300;
+            
             break;
     }
 
@@ -179,7 +180,7 @@ function intializeGame() {
     let bone6 = new Bone(980, grassY - 400, 25, 25 );
     let enemy2 = new Enemy(1000, grassY - 40, 40, 40 );
     let platform10 = new Platform(1140, grassY - 450, 60, 60 );
-    let bone7 = new Bone(1150, grassY - 510, 25, 25 );
+    let bone7 = new Bone(1150, grassY - 520, 25, 25 );
 
     
 
