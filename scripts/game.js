@@ -147,16 +147,16 @@ function intializeGame() {
     // global.playerFigure.useImagesAsSpritesheet(9, 4);
     // loop for creating grass
     for( let x = 0; x < 1200; x += 50){
-        new Platform(x, global.canvas.height - 50, 60, 60 );
+        new Platform(x, global.canvas.height - 60, 60, 60 );
     }
     let grassY  = global.playerFigure.y + global.playerFigure.height;
 
-    let platform = new Platform(60, grassY - 60, 60, 60,);
-    let platform1 = new Platform(120, grassY - 60, 60, 60, );
+    let platform = new Platform(60, grassY - 80, 60, 60,);
+    let platform1 = new Platform(120, grassY - 80, 60, 60, );
     let bone = new Bone(130, grassY - 250, 25, 25);
-    let bone1 = new Bone(200, grassY - 40, 25, 25 );
+    let bone1 = new Bone(200, grassY - 60, 25, 25 );
     
-    let enemy = new Enemy(195, grassY-50, 50, 50, );
+    let enemy = new Enemy(195, grassY-70, 50, 50, );
 
     let platform2 = new Platform(250, grassY - 190, 60, 60 );
     let platform3 = new Platform(310, grassY - 190, 60, 60 );
@@ -164,12 +164,12 @@ function intializeGame() {
     
     let platform5 = new Platform(550, grassY - 355, 60, 60 );
     let bone2 = new Bone(280, grassY - 450, 25, 25 );
-    let bone3 = new Bone(560, grassY - 400, 25, 25 );
-    let bone4 = new Bone(425, grassY - 100, 25, 25 );
+    let bone4 = new Bone(560, grassY - 420, 25, 25 );
+    let bone3 = new Bone(425, grassY - 140, 25, 25 );
     let enemy1 = new Enemy(500, grassY - 150, 40, 40, );
 
-    let platform45 = new Platform(400, grassY - 60, 60, 60);
-    let platform85 = new Platform(460, grassY - 60, 60, 60 );
+    let platform45 = new Platform(400, grassY - 80, 60, 60);
+    let platform85 = new Platform(460, grassY - 80, 60, 60 );
     let platform6 = new Platform(700, grassY - 130, 60, 60 );
     let platform7 = new Platform(870, grassY - 230, 60, 60 );
     
@@ -179,7 +179,7 @@ function intializeGame() {
     let bone6 = new Bone(980, grassY - 400, 25, 25 );
     let enemy2 = new Enemy(1000, grassY - 40, 40, 40 );
     let platform10 = new Platform(1140, grassY - 450, 60, 60 );
-    let bone7 = new Bone(1160, grassY - 490, 25, 25 );
+    let bone7 = new Bone(1150, grassY - 510, 25, 25 );
 
     
 
