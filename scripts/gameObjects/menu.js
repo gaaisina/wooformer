@@ -9,7 +9,7 @@ class Menu {
        
     draw = function () {
 
-            global.ctx.drawImage(this.menuImg, 0, 0, global.canvas.width, global.canvas.height)
+            global.ctx.drawImage(this.menuImg, 0, 0, global.canvas.width, 600)
             // global.ctx.fillStyle = "beige";
             // global.ctx.fillRect(0, 0,global.canvas.width, global.canvas.height);
             // global.ctx.fillStyle = "black";

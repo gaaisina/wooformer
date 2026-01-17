@@ -2,18 +2,19 @@ import { global } from "../global.js";
 
 
 class GameOver {
-   
+    constructor() {
+        this.gameOverImg = new Image();
+        this.gameOverImg.src = 'images/gameOver.jpg'; 
+    }
     draw = function () {
 
     
-            global.ctx.fillStyle = "#a4caf3";
-            global.ctx.fillRect(0, 0,global.canvas.width, global.canvas.height);
-            global.ctx.fillStyle = "black";
-            global.ctx.font = " bold 50px sans-serif";
-            global.ctx.fillText(`Ooops, you lost all lives!`, global.canvas.width / 2 - 350, 200 );
-            global.ctx.font = " bold 50px sans-serif";
-            global.ctx.fillText(`Press SPACE to restart!`, global.canvas.width / 2 - 350, global.canvas.height / 2);
-             // we pass the updated score variable that is in the pacman ibject,  we also write global, because the oacmnis in the global scope now
+         
+            global.ctx.drawImage(this.gameOverImg, 0, 0, global.canvas.width, global.canvas.height)
+            global.ctx.fillStyle = "#98cc87";
+            global.ctx.font = " bold 120px sans-serif";
+            global.ctx.fillText(`${global.playerFigure.score}`, 1050, 365 );
+           
     }
 
 

@@ -4,6 +4,9 @@ let global = {};
 global.canvas = document.querySelector("#canvas");
 global.ctx = canvas.getContext("2d");
 
+global.ctx.imageSmoothingEnabled = false;
+global.ctx.webkitImageSmoothingEnabled = false; 
+global.ctx.mozImageSmoothingEnabled = false;
 global.previousTotalTime = 0;
 global.deltaTime = 0;
 global.allGameObjects = [];
