@@ -154,32 +154,34 @@ function intializeGame() {
 
     let platform = new Platform(60, grassY - 80, 60, 60,);
     let platform1 = new Platform(120, grassY - 80, 60, 60, );
-    let bone = new Bone(130, grassY - 250, 25, 25);
+    let bone = new Bone(120, grassY - 250, 25, 25);
     let bone1 = new Bone(200, grassY - 60, 25, 25 );
-    
-    let enemy = new Enemy(195, grassY-70, 50, 50, );
+    let enemy = new Enemy(165, grassY-110, 100, 100);
 
-    let platform2 = new Platform(250, grassY - 190, 60, 60 );
-    let platform3 = new Platform(310, grassY - 190, 60, 60 );
-    let platform4 = new Platform(425, grassY - 380, 60, 60, );
-    
-    let platform5 = new Platform(550, grassY - 355, 60, 60 );
+    let platform2 = new Platform(270, grassY - 190, 60, 60 );
+    let platform3 = new Platform(330, grassY - 190, 60, 60 );
     let bone2 = new Bone(280, grassY - 450, 25, 25 );
-    let bone4 = new Bone(560, grassY - 420, 25, 25 );
-    let bone3 = new Bone(425, grassY - 140, 25, 25 );
-    let enemy1 = new Enemy(500, grassY - 150, 40, 40, );
 
-    let platform45 = new Platform(400, grassY - 80, 60, 60);
-    let platform85 = new Platform(460, grassY - 80, 60, 60 );
-    let platform6 = new Platform(700, grassY - 130, 60, 60 );
-    let platform7 = new Platform(870, grassY - 230, 60, 60 );
-    
-    let bone5 = new Bone(850, grassY - 70, 25, 25 );
-    let platform8 = new Platform(930, grassY - 230, 60, 60, );
-    let platform9 = new Platform(1050, grassY - 370, 60, 60, );
+    let platform4 = new Platform(420, grassY - 70, 60, 60);
+    // let platform5 = new Platform(460, grassY - 80, 60, 60 );
+    let bone3 = new Bone(425, grassY - 140, 25, 25 );
+    let enemy1 = new Enemy(510, grassY - 105, 100, 100);
+
+    let platform6 = new Platform(465, grassY - 420, 60, 60, );
+    let platform7 = new Platform(610, grassY - 355, 60, 60 );
+    let bone4 = new Bone(600, grassY - 420, 25, 25 );
+
+    let platform8 = new Platform(700, grassY - 130, 60, 60 );
+    let bone5 = new Bone(800, grassY - 100, 25, 25 );
+
+    let platform9 = new Platform(850, grassY - 230, 60, 60 );
+    let platform10 = new Platform(910, grassY - 230, 60, 60, );
+    let enemy2 = new Enemy(970, grassY - 102, 100, 100 );
+
+    let platform11 = new Platform(1050, grassY - 370, 60, 60, );
     let bone6 = new Bone(980, grassY - 400, 25, 25 );
-    let enemy2 = new Enemy(1000, grassY - 40, 40, 40 );
-    let platform10 = new Platform(1140, grassY - 450, 60, 60 );
+
+    let platform12 = new Platform(1140, grassY - 450, 60, 60 );
     let bone7 = new Bone(1150, grassY - 520, 25, 25 );
 
     
