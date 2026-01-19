@@ -26,3 +26,6 @@ I will continue drawing the other sprites, and also will think of what i could a
 - Day 6. 17.01.2026
 Today i took it a bit more easy and just did some main screen and background drawings, 
 also wrote down a couple of ideas to make my game more interestinng
+
+- Day 7. 18.01.2026
+It's a Sunday, didn't get any work done:)
