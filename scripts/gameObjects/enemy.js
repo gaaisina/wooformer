@@ -28,6 +28,16 @@ class Enemy extends BaseGameObject {
     }
 
 
+        getBoxBounds = function() {
+        let bounds = {
+            left: this.x + 10,
+            right: this.x + this.width - 10,
+            top: this.y + 10,
+            bottom: this.y + this.height - 10,
+        };
+        return bounds
+    }
+
     update = function () {
         this.storePreviousPosition();
         this.y += this.yVelocity * global.deltaTime;

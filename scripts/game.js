@@ -162,10 +162,10 @@ function intializeGame() {
     let platform3 = new Platform(330, grassY - 190, 60, 60 );
     let bone2 = new Bone(280, grassY - 450, 25, 25 );
 
-    let platform4 = new Platform(420, grassY - 70, 60, 60);
-    // let platform5 = new Platform(460, grassY - 80, 60, 60 );
+    let platform4 = new Platform(450, grassY - 70, 60, 60);
+    let platform5 = new Platform(510, grassY - 70, 60, 60 );
     let bone3 = new Bone(425, grassY - 140, 25, 25 );
-    let enemy1 = new Enemy(510, grassY - 105, 100, 100);
+    let enemy1 = new Enemy(510, grassY - 175, 100, 100);
 
     let platform6 = new Platform(465, grassY - 420, 60, 60, );
     let platform7 = new Platform(610, grassY - 355, 60, 60 );
