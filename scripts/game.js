@@ -99,6 +99,7 @@ function setVelocity(eventInformation) {
         case "d":
             
             global.playerFigure.xVelocity = 200;
+            global.playerFigure.currentAnimation = "walkRight"
           
     
             break;
@@ -109,6 +110,7 @@ function setVelocity(eventInformation) {
             break;
         case "w":
             global.playerFigure.yVelocity = -1300;
+            global.playerFigure.currentAnimation = "jump";
             
             break;
     }
@@ -136,8 +138,7 @@ function clearVelocity(eventInformation) {
 function intializeGame() { 
    
     global.gameState = global.STATES.PLAYING;
-
-    global.playerFigure = new Dog(10, 500, 40, 40);
+    global.playerFigure = new Dog(5, 500, 60, 60);
     // global.playerFigure.startX = global.playerFigure.x;
     // global.playerFigure.startY = global.playerFigure.y;
     
@@ -149,11 +150,11 @@ function intializeGame() {
     }
     let grassY  = global.playerFigure.y + global.playerFigure.height;
 
-    let platform = new Platform(60, grassY - 80, 60, 60,);
-    let platform1 = new Platform(120, grassY - 80, 60, 60, );
+    let platform = new Platform(70, grassY - 100, 60, 60,);
+    let platform1 = new Platform(130, grassY - 100, 60, 60, );
     let bone = new Bone(120, grassY - 250, 25, 25);
     let bone1 = new Bone(200, grassY - 60, 25, 25 );
-    let enemy = new Enemy(165, grassY-110, 100, 100);
+    let enemy = new Enemy(175, grassY-110, 90, 90);
 
     let platform2 = new Platform(270, grassY - 190, 60, 60 );
     let platform3 = new Platform(330, grassY - 190, 60, 60 );

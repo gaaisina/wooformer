@@ -3,12 +3,31 @@ import { global } from "../global.js";
 import { Platform } from "./platform.js";
 class Dog extends BaseGameObject {
     name = 'Dog';
-    gravity = 3000; // added gravity
-    onGround = false;
-    score = 0;
-    lifeCounter = 3;
-    startX = this.x;
-    startY = this.y
+
+    constructor(x, y, width, height){
+        super(x, y, width, height);
+        this.gravity = 3000; // added gravity
+        this.onGround = false;
+        this.score = 0;
+        this.lifeCounter = 3;
+        this.startX = this.x;
+        this.startY = this.y
+        // image
+            this.jumpImg = new Image();
+            this.jumpImg.src = '../images/jumpSpritesheet.png';
+            this.walkRightImg = new Image();
+            this.walkRightImg.src = '../images/walkRight.png';
+            // animation
+            this.currentAnimation = "walkRight";
+            this.frameIndex  = 0;
+            this.frameRate = 14;
+            this.animations = {
+                jump: { image: this.jumpImg, frameCount: 8, frameWidth: 200, frameHeight: 200},
+                walkRight: { image: this.walkRightImg, frameCount: 8, frameWidth: 200, frameHeight: 200}
+                };
+            this.animationTimer = 0;
+
+    }
 
     update = function() {
         // assume dog is in the air;
@@ -39,12 +58,29 @@ class Dog extends BaseGameObject {
             this.x = canvasBounds.right - this.width;
             this.xVelocity = 0;   
         }
+
+        //animation
+        this.animationTimer += global.deltaTime;
+        if(this.yVelocity > 0){
+            this.frameIndex = 0;
+        } else{
+            if(this.animationTimer >= 1/this.frameRate) {
+                if(this.frameIndex< 1 || this.frameIndex >=4){
+                    this.frameIndex = 1;
+                } else {
+                    this.frameIndex = (this.frameIndex + 1) % this.animations.frameCount;
+                } this.animationTimer = 0;
+            }
+        } 
   
     }
 
     draw = function() {
-        global.ctx.fillStyle = "black";
-        global.ctx.fillRect(this.x, this.y, this.width, this.height);
+        const sourceX = this.frameIndex * this.animations.frameWidth;
+        
+        global.ctx.drawImage(this.animations.image, sourceX, 0, this.animations.frameWidth, this.animations.frameHeight, this.x, this.y, this.width, this.height);
+
+
     }
 
     reactToCollision = function (collisionObject) {

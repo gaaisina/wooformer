@@ -18,7 +18,7 @@ class Enemy extends BaseGameObject {
         // animation
         this.currentAnimation = "enemy";
         this.frameIndex  = 0;
-        this.frameRate = 6;
+        this.frameRate = 8;
         this.animations = {
             enemy: { image: this.enemyImg, 
                     frameCount: 5, 
@@ -31,10 +31,10 @@ class Enemy extends BaseGameObject {
 
         getBoxBounds = function() {
         let bounds = {
-            left: this.x + 10,
-            right: this.x + this.width - 10,
-            top: this.y + 10,
-            bottom: this.y + this.height - 10,
+            left: this.x + 15,
+            right: this.x + this.width - 15,
+            top: this.y + 15,
+            bottom: this.y + this.height - 15,
         };
         return bounds
     }
@@ -52,12 +52,11 @@ class Enemy extends BaseGameObject {
         // }
           if( this.y <= this.yMax){
             this.y = this.yMax;
-            this.yVelocity = 100 + Math.random()*100;
-            // this.frameRate = 6;
+            this.yVelocity = 170;
         } else if(this.y >= this.yMin) {
             this.y = this.yMin
             this.yVelocity = -200 - Math.random()*100;
-            this.frameRate =  10;
+            // this.frameRate =  8;
         }
  
          //create a timer
