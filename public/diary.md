@@ -29,3 +29,9 @@ also wrote down a couple of ideas to make my game more interestinng
 
 - Day 7. 18.01.2026
 It's a Sunday, didn't get any work done:)
+
+- Day 8. 19.01.2026
+Today I started drawing the sprites, it turned out harder than I thought it would! I also managed to implement the fisrt animation sprites in the game.
+
+- Day 9. 20.01.2026
+Drew the main charcter sprites, and now trying to add them to the code. Having problems with logic regrading the movements. 
