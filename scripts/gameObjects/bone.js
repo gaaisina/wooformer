@@ -13,7 +13,7 @@ class Bone extends BaseGameObject {
         this.boneImg = new Image();
         this.boneImg.src = '../images/BoneSpritesheet.png';
         // animation
-        this.currentAnimation = "bone";
+       
         this.frameIndex  = 0;
         this.frameRate = 6;
         this.animations = {

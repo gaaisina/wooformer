@@ -26,7 +26,9 @@ function gameLoop(totalTime) {
 
     switch (global.gameState){
         case global.STATES.MENU:
+            // menuScreen.update();
             menuScreen.draw();
+            
             break;
         case global.STATES.PLAYING:
             for (let i = 0; i < global.allGameObjects.length; i++) {  
