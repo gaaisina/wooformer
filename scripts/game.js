@@ -124,11 +124,8 @@ function clearVelocity(eventInformation) {
         case "a":
             global.playerFigure.xVelocity = 0;
             
-
             break;
-        case "w":
 
-            break;
     }
 }
 
@@ -176,7 +173,7 @@ function intializeGame() {
 
     let platform9 = new Platform(850, grassY - 230, 60, 60 );
     let platform10 = new Platform(910, grassY - 230, 60, 60, );
-    let enemy2 = new Enemy(970, grassY - 102, 100, 100 );
+    let enemy2 = new Enemy(960, grassY - 102, 100, 100 );
 
     let platform11 = new Platform(1050, grassY - 370, 60, 60, );
     let bone6 = new Bone(980, grassY - 400, 25, 25 );

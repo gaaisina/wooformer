@@ -8,8 +8,9 @@ class Enemy extends BaseGameObject {
 
     constructor(x, y, width, height){
         super(x, y, width, height);
+        // this.y = Math.random()*(540-150) + 150 ;
         this.yMin = this.y;
-        this.yMax = this.y - 250;
+        this.yMax = this.y - 280;
         // this.yVelocity = 200 + Math.random()*200;
         // image
         this.enemyImg = new Image();
@@ -42,20 +43,23 @@ class Enemy extends BaseGameObject {
         this.storePreviousPosition();
         this.y += this.yVelocity * global.deltaTime;
        
-        if( this.y <= this.yMax){
-            this.y = this.yMax;
-            this.yVelocity = 200; 
-        } else if(this.y >= this.yMin) {
-            this.y = this.yMin
-            this.yVelocity = -200
-        }
-        //   if( this.y <= this.yMax){
+        // if( this.y <= this.yMax){
         //     this.y = this.yMax;
-        //     this.yVelocity = Math.random()*(300-200) + 200 ;
+        //     this.yVelocity = 200; 
         // } else if(this.y >= this.yMin) {
         //     this.y = this.yMin
-        //     this.yVelocity = -Math.random()*(-300+200) - 200  ;
+        //     this.yVelocity = -200
         // }
+          if( this.y <= this.yMax){
+            this.y = this.yMax;
+            this.yVelocity = 100 + Math.random()*100;
+            // this.frameRate = 6;
+        } else if(this.y >= this.yMin) {
+            this.y = this.yMin
+            this.yVelocity = -200 - Math.random()*100;
+            this.frameRate =  10;
+        }
+ 
          //create a timer
         this.animationTimer += global.deltaTime;
         if(this.yVelocity > 0){
@@ -72,13 +76,6 @@ class Enemy extends BaseGameObject {
         // when the timer is bigger than the time per frame, we trigger the change
         //  this.frameIndex = (this.frameIndex + 1) % this.animations.enemy.frameCount;
             // this.animationTimer = 0;
-        
-    
-
-        
-    
-    
-
     }
 
     reactToCollision = function (collidingObject) {
