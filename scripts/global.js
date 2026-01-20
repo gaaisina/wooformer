@@ -12,6 +12,7 @@ global.deltaTime = 0;
 global.allGameObjects = [];
 global.playerFigure;
 global.bonesCollected = 8;
+global.facingLeft = false;
 global.STATES = {
   MENU: 'menu',
   PLAYING: 'playing',

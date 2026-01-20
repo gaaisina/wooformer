@@ -12,19 +12,21 @@ class Dog extends BaseGameObject {
         this.lifeCounter = 3;
         this.startX = this.x;
         this.startY = this.y
-        // image
+            // image
             this.jumpImg = new Image();
             this.jumpImg.src = '../images/jumpSpritesheet.png';
             this.walkRightImg = new Image();
             this.walkRightImg.src = '../images/walkRight.png';
             // animation
-            this.currentAnimation = "walkRight";
+            this.currentAnimation = "walk";
             this.frameIndex  = 0;
-            this.frameRate = 14;
+            this.frameRate = 6;
             this.animations = {
                 jump: { image: this.jumpImg, frameCount: 8, frameWidth: 200, frameHeight: 200},
-                walkRight: { image: this.walkRightImg, frameCount: 8, frameWidth: 200, frameHeight: 200}
+                walk: { image: this.walkRightImg, frameCount: 4, frameWidth: 200, frameHeight: 200}
                 };
+
+
             this.animationTimer = 0;
 
     }
@@ -38,8 +40,17 @@ class Dog extends BaseGameObject {
         //move
         this.x += this.xVelocity * global.deltaTime;
         this.y += this.yVelocity * global.deltaTime;
-        // reset onGroound do the collision check canset it back to true if we are still touching floor
-        
+
+     
+
+        // animation logic
+        const currentAnim = this.animations[this.currentAnimation];
+            
+        this.animationTimer += global.deltaTime;
+            if(this.animationTimer >= 1/this.frameRate) {
+                this.frameIndex = (this.frameIndex + 1) % currentAnim.frameCount;
+                this.animationTimer = 0; 
+            }    
 
         const canvasBounds = global.getCanvasBounds();
         const playerBounds = this.getBoxBounds();
@@ -59,26 +70,28 @@ class Dog extends BaseGameObject {
             this.xVelocity = 0;   
         }
 
-        //animation
-        this.animationTimer += global.deltaTime;
-        if(this.yVelocity > 0){
-            this.frameIndex = 0;
-        } else{
-            if(this.animationTimer >= 1/this.frameRate) {
-                if(this.frameIndex< 1 || this.frameIndex >=4){
-                    this.frameIndex = 1;
-                } else {
-                    this.frameIndex = (this.frameIndex + 1) % this.animations.frameCount;
-                } this.animationTimer = 0;
-            }
-        } 
-  
+     
+
     }
 
+
+
+
     draw = function() {
-        const sourceX = this.frameIndex * this.animations.frameWidth;
+        const currentAnim = this.animations[this.currentAnimation];
+        const sourceX = this.frameIndex * currentAnim.frameWidth;
         
-        global.ctx.drawImage(this.animations.image, sourceX, 0, this.animations.frameWidth, this.animations.frameHeight, this.x, this.y, this.width, this.height);
+
+        if(global.facingLeft) {
+            global.ctx.save();
+            global.ctx.translate(this.x + this.width, this.y)
+            global.ctx.scale(-1, 1)
+            global.ctx.drawImage(currentAnim.image, sourceX, 0, currentAnim.frameWidth, currentAnim.frameHeight, 0, 0, this.width, this.height);
+            global.ctx.restore();
+        } else {
+            global.ctx.drawImage(currentAnim.image, sourceX, 0, currentAnim.frameWidth, currentAnim.frameHeight, this.x, this.y, this.width, this.height);
+        }
+        
 
 
     }
@@ -132,7 +145,10 @@ class Dog extends BaseGameObject {
                     }
             }
         }
-        
+
+
     }
+        
+
 
 export {Dog} ;
