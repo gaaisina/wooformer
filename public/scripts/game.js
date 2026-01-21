@@ -82,7 +82,6 @@ function clickButtons(eventInformation) {
         if(global.gameState === global.STATES.GAMEOVER 
         ){
             global.gameState = global.STATES.MENU;
-
             menuScreen.frameIndex = 8;
   
     
