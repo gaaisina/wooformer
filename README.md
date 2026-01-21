@@ -34,7 +34,7 @@ Below are the sprites used to create characters and objects in the game:
 
 ### Player Character:
 <div style="text-align: center;">
-  <img src="../images/runSpritesheet.png" alt="Player Spritesheet" width="500">
+  <img src="public/images/runSpritesheet.png" alt="Player Spritesheet" width="500">
   <p>*Figure 3: Player character animations.*</p>
 </div>
 
@@ -42,7 +42,7 @@ Below are the sprites used to create characters and objects in the game:
 
 ### Enemies and NPCs:
 <div style="text-align: center;">
-  <img src="../images/enemy.png" alt="Enemy Spritesheet" width="500">
+  <img src="public/images/enemy.png" alt="Enemy Spritesheet" width="500">
   <p>*Figure 4: Enemy animations.*</p>
 </div>
 
