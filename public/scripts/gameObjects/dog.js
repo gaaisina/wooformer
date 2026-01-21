@@ -14,9 +14,9 @@ class Dog extends BaseGameObject {
         this.startY = this.y
             // image
             this.runImg = new Image();
-            this.runImg.src = '../images/runSpritesheet.png';
+            this.runImg.src = './images/runSpritesheet.png';
             this.walkRightImg = new Image();
-            this.walkRightImg.src = '../images/walkRight.png';
+            this.walkRightImg.src = './images/walkRight.png';
             // animation
             this.currentAnimation = "walk";
             this.frameIndex  = 0;

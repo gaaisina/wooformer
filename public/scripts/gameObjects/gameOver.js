@@ -4,7 +4,7 @@ import { global } from "../global.js";
 class GameOver {
     constructor() {
         this.gameOverImg = new Image();
-        this.gameOverImg.src = 'images/gameOver.jpg'; 
+        this.gameOverImg.src = './images/gameOver.jpg'; 
     }
     draw = function () {
 

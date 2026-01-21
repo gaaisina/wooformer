@@ -13,7 +13,7 @@ class Enemy extends BaseGameObject {
         this.yVelocity = -200;
         // image
         this.enemyImg = new Image();
-        this.enemyImg.src = '../images/enemy.png';
+        this.enemyImg.src = './images/enemy.png';
         // animation
         this.currentAnimation = "enemy";
         this.frameIndex  = 0;

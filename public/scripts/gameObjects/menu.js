@@ -4,7 +4,7 @@ import { global } from "../global.js";
 class Menu {
     constructor() {
         this.menuImg = new Image();
-        this.menuImg.src = '../images/menuSpritesheet.png'; // Use the correct path and extension
+        this.menuImg.src = './images/menuSpritesheet.png'; // Use the correct path and extension
 
         this.frameIndex  = 0;
         this.frameRate = 3;
