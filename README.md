@@ -7,7 +7,7 @@
 ---
 
 ## 🌐 **Play the Game**
-[Click here to play the game!](https://cc251002.github.io/valeriiagaisina-game)
+<!-- [Click here to play the game!](https://cc251002.github.io/valeriiagaisina-game) -->
 
 ---
 
@@ -23,7 +23,7 @@
 
 ### Menu and UI:
 <div style="text-align: center;">
-  <img src="public/images/menu.jpg" alt="Menu UI Screenshot" width="600">
+  <img src="" alt="Menu UI Screenshot" width="600">
   <p>Menu and user interface.</p>
 </div>
 
