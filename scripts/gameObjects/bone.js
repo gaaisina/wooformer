@@ -25,6 +25,16 @@ class Bone extends BaseGameObject {
         this.animationTimer = 0;
         
         }
+
+        getBoxBounds = function() {
+            let bounds = {
+                left: this.x + 15,
+                right: this.x + this.width - 15,
+                top: this.y + 15,
+                bottom: this.y + this.height - 15,
+            };
+            return bounds
+        }
     
     update = function () {
         //create a timer

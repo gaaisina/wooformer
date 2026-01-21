@@ -26,9 +26,8 @@ function gameLoop(totalTime) {
 
     switch (global.gameState){
         case global.STATES.MENU:
-            // menuScreen.update();
+            menuScreen.update();
             menuScreen.draw();
-            
             break;
         case global.STATES.PLAYING:
             for (let i = 0; i < global.allGameObjects.length; i++) {  
@@ -100,23 +99,28 @@ function setVelocity(eventInformation) {
     }
     switch (eventInformation.key) {
         case "d":
-            global.playerFigure.currentAnimation = "walk";
             global.facingLeft = false;
             global.playerFigure.xVelocity = 200;
+            global.playerFigure.frameRate = 16;
+            global.playerFigure.currentAnimation = "run";
             
             
             break;
         case "a":
             global.facingLeft = true;
             global.playerFigure.xVelocity = -200;
-            global.playerFigure.currentAnimation = "walk";
+            global.playerFigure.frameRate = 16;
+            global.playerFigure.currentAnimation = "run";
             // console.log(global.playerFigure.currentAnimation)
             // console.log(global.playerFigure.x)
             break;
         case "w":
+            if(global.playerFigure.onGround){
             global.playerFigure.yVelocity = -1300;
-            global.playerFigure.currentAnimation = "jump";
+            global.playerFigure.currentAnimation = "run";
+            global.playerFigure.frameRate = 16;
             console.log(global.playerFigure.currentAnimation)
+            }
             break;
     }
 
@@ -126,18 +130,22 @@ function clearVelocity(eventInformation) {
     switch (eventInformation.key) {
         case "d":
            global.playerFigure.xVelocity = 0;
-
-            
-        
+           global.playerFigure.currentAnimation = "walk";
+        //    global.playerFigure.frameRate = 0;
+        //    global.playerFigure.frameIndex = 0;
             break;
         case "a":
             global.playerFigure.xVelocity = 0;
-         
-            
+            global.playerFigure.currentAnimation = "walk";
+            // global.playerFigure.frameRate = 0;
+            // global.playerFigure.frameIndex = 0;
             break;
 
         case "w":
-            global.playerFigure.frameIndex  = 0;
+            
+            // global.playerFigure.frameIndex  = 0;
+            // global.playerFigure.frameRate = 0;
+            break;
 
 
     }
@@ -150,48 +158,42 @@ function clearVelocity(eventInformation) {
 function intializeGame() { 
    
     global.gameState = global.STATES.PLAYING;
-    global.playerFigure = new Dog(2, 500, 60, 60);
-
-
-    // global.playerFigure.startX = global.playerFigure.x;
-    // global.playerFigure.startY = global.playerFigure.y;
-    
-    
-    // global.playerFigure.useImagesAsSpritesheet(9, 4);
+    global.playerFigure = new Dog(2, 500, 70, 70);
     // loop for creating grass
     for( let x = 0; x < 1200; x += 50){
         new Platform(x, global.canvas.height - 60, 60, 60 );
     }
     let grassY  = global.playerFigure.y + global.playerFigure.height;
 
-    let platform = new Platform(70, grassY - 100, 60, 60,);
-    let platform1 = new Platform(130, grassY - 100, 60, 60, );
-    let bone = new Bone(120, grassY - 250, 25, 25);
-    let bone1 = new Bone(200, grassY - 70, 25, 25 );
-    let enemy = new Enemy(175, grassY-110, 90, 90);
+    let platform = new Platform(80, grassY - 110, 60, 60,);
+    let platform1 = new Platform(140, grassY - 110, 60, 60, );
+    let bone = new Bone(120, grassY - 280, 25, 25);
+    let bone1 = new Bone(210, grassY - 90, 25, 25 );
+    let enemy = new Enemy(190, grassY-110, 90, 90);
 
-    let platform2 = new Platform(270, grassY - 190, 60, 60 );
-    let platform3 = new Platform(330, grassY - 190, 60, 60 );
+    let platform2 = new Platform(280, grassY - 210, 60, 60 );
+    let platform3 = new Platform(340, grassY - 210, 60, 60 );
     let bone2 = new Bone(280, grassY - 450, 25, 25 );
 
-    let platform4 = new Platform(450, grassY - 90, 60, 60);
-    let platform5 = new Platform(510, grassY - 90, 60, 60 );
-    let bone3 = new Bone(445, grassY - 150, 25, 25 );
-    let enemy1 = new Enemy(510, grassY - 175, 100, 100);
+    let platform4 = new Platform(460, grassY - 100, 60, 60);
+    let platform5 = new Platform(520, grassY - 100, 60, 60 );
+    let bone3 = new Bone(460, grassY - 155, 25, 25 );
+    let enemy1 = new Enemy(520, grassY - 190, 100, 100);
 
-    let platform6 = new Platform(465, grassY - 420, 60, 60, );
-    let platform7 = new Platform(610, grassY - 355, 60, 60 );
-    let bone4 = new Bone(600, grassY - 420, 25, 25 );
+    let platform6 = new Platform(475, grassY - 420, 60, 60, );
+    let platform7 = new Platform(620, grassY - 355, 60, 60 );
+    let bone4 = new Bone(620, grassY - 420, 25, 25 );
 
     let platform8 = new Platform(700, grassY - 130, 60, 60 );
-    let bone5 = new Bone(800, grassY - 140, 25, 25 );
+    let bone5 = new Bone(780, grassY - 140, 25, 25 );
 
-    let platform9 = new Platform(850, grassY - 230, 60, 60 );
-    let platform10 = new Platform(910, grassY - 230, 60, 60, );
-    let enemy2 = new Enemy(960, grassY - 102, 100, 100 );
+    let platform9 = new Platform(840, grassY - 230, 60, 60 );
+    let platform10 = new Platform(900, grassY - 230, 60, 60, );
+    
 
     let platform11 = new Platform(1050, grassY - 370, 60, 60, );
     let bone6 = new Bone(980, grassY - 400, 25, 25 );
+    let enemy2 = new Enemy(955, grassY - 130, 100, 100 );
 
     let platform12 = new Platform(1140, grassY - 450, 60, 60 );
     let bone7 = new Bone(1150, grassY - 520, 25, 25 );

@@ -13,16 +13,16 @@ class Dog extends BaseGameObject {
         this.startX = this.x;
         this.startY = this.y
             // image
-            this.jumpImg = new Image();
-            this.jumpImg.src = '../images/jumpSpritesheet.png';
+            this.runImg = new Image();
+            this.runImg.src = '../images/runSpritesheet.png';
             this.walkRightImg = new Image();
             this.walkRightImg.src = '../images/walkRight.png';
             // animation
             this.currentAnimation = "walk";
             this.frameIndex  = 0;
-            this.frameRate = 6;
+            this.frameRate = 0;
             this.animations = {
-                jump: { image: this.jumpImg, frameCount: 8, frameWidth: 200, frameHeight: 200},
+                run: { image: this.runImg, frameCount: 8, frameWidth: 206, frameHeight: 206},
                 walk: { image: this.walkRightImg, frameCount: 4, frameWidth: 200, frameHeight: 200}
                 };
 
@@ -31,15 +31,33 @@ class Dog extends BaseGameObject {
 
     }
 
+        getBoxBounds = function() {
+            let bounds = {
+                left: this.x + 10,
+                right: this.x + this.width - 10,
+                top: this.y,
+                bottom: this.y + this.height,
+            };
+            return bounds
+        }
+
     update = function() {
+        this.onGround = false;
         // assume dog is in the air;
         // apply gravity
-        this.onGround = false;
-        this.yVelocity += this.gravity * global.deltaTime
+        if (!this.onGround) {
+            this.yVelocity += this.gravity * global.deltaTime
+        }
         
         //move
         this.x += this.xVelocity * global.deltaTime;
         this.y += this.yVelocity * global.deltaTime;
+        // this.yVelocity += this.gravity * global.deltaTime
+        // }
+        
+        // //move
+        // this.x += this.xVelocity * global.deltaTime;
+        // this.y += this.yVelocity * global.deltaTime;
 
      
 
@@ -97,7 +115,7 @@ class Dog extends BaseGameObject {
     }
 
     reactToCollision = function (collisionObject) {
-        
+            this.onGround =false;
             if (collisionObject.name == "Platform") {
                 const playerBounds   = this.getBoxBounds();
                 const platformBounds = collisionObject.getBoxBounds();
@@ -115,8 +133,10 @@ class Dog extends BaseGameObject {
                           // Horizontal collision
                     if (overlapLeft < overlapRight) {
                         this.x = platformBounds.left - this.width;
+                        this.onGround = true;
                     } else {
                         this.x = platformBounds.right;
+                        this.onGround = true;
                     }
                         this.xVelocity = 0;
                     } else {
@@ -128,7 +148,6 @@ class Dog extends BaseGameObject {
                         this.onGround = true;
                     } else if(overlapBottom < overlapTop){
                         // Collision from bottom (player hitting platform from below)
-                        // this.y = platformBounds.bottom;
                         this.y = platformBounds.bottom + .1;
                         this.yVelocity = 0;
                         

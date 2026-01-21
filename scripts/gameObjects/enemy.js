@@ -11,7 +11,7 @@ class Enemy extends BaseGameObject {
         // this.y = Math.random()*(540-150) + 150 ;
         this.yMin = this.y;
         this.yMax = this.y - 280;
-        // this.yVelocity = 200 + Math.random()*200;
+        this.yVelocity = -200;
         // image
         this.enemyImg = new Image();
         this.enemyImg.src = '../images/enemy.png';
@@ -31,10 +31,10 @@ class Enemy extends BaseGameObject {
 
         getBoxBounds = function() {
         let bounds = {
-            left: this.x + 15,
-            right: this.x + this.width - 15,
-            top: this.y + 15,
-            bottom: this.y + this.height - 15,
+            left: this.x + 20,
+            right: this.x + this.width - 20,
+            top: this.y + 20,
+            bottom: this.y + this.height - 20,
         };
         return bounds
     }
@@ -59,17 +59,17 @@ class Enemy extends BaseGameObject {
             // this.frameRate =  8;
         }
  
-         //create a timer
-        this.animationTimer += global.deltaTime;
+        //animation
         if(this.yVelocity > 0){
             this.frameIndex = 0;
         } else{
+            this.animationTimer += global.deltaTime;
             if(this.animationTimer >= 1/this.frameRate) {
-                if(this.frameIndex< 1 || this.frameIndex >=4){
-                    this.frameIndex = 1;
-                } else {
-                    this.frameIndex = (this.frameIndex + 1) % this.animations.enemy.frameCount;
-                } this.animationTimer = 0;
+                this.frameIndex++;
+                if(this.frameIndex > 4) {
+                    this.frameIndex = 0;
+                }
+                    this.animationTimer = 0;
             }
         } 
         // when the timer is bigger than the time per frame, we trigger the change
