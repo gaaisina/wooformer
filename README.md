@@ -55,13 +55,15 @@ Below are the sprites used to create characters and objects in the game:
 ## ✍️ **Reflection**
 
 ### What went well:
-- **Creative Design:** 
-- **Core Mechanics:** 
+- **Creative Design: Because I chose a platformer, which has simple logic, I had a lot of time to thinkabout the design and the aesthetics. As soon as I decided to make the player a dog, everything else came together very quickly(enemies - cats; collectables - bones; etc.)** 
+- **Core Mechanics: ** 
 
 ### Challenges:
-- **Time Constraints:** 
-- **Bug Fixes:** 
+- **Time Constraints: Since my game is pretty simple, most of the time I felt like I could manage the constraints. Except for sprite drawing and implementation, that took a very long time,  and I was nervous that wouldn't have been able to finish it.** 
+- **Sprites Implementation: Definetely was the hardest for me to understand and implement logic wise, especially connecting the sprites to the movement.** 
+- **Bug Fixes: This was not too hard, but was definetely time-consuming and a little bit tedious.**
 
 ### Lessons Learned:
-- **Prototyping Matters:** 
-- **Keep it Simple:** 
+- **Prototyping Matters: I think if I drew at least one sprite for he first prototype, I would've beeb able to add more faetures later because the logoc for animation would already be there** 
+- **Update Code Step by Step: A lot of times I tried to change stuff simultaneously in multiple files, which led to a lot of bugs, and me being confused by the code and errors, therefore taking longer time to debug.** 
+- **Sprites Drawing: I definetely underestimated how long it would take me to draw my sprites, nad they are not even the best quality! Next time I will definetely plan more time for it.** 
