@@ -10,7 +10,7 @@ class Menu {
         this.frameRate = 3;
         this.animations = {
             menu: { image: this.menuImg, 
-                    frameCount: 8, 
+                    frameCount: 9, 
                     frameWidth: 1200, 
                     frameHeight: 600}
             };

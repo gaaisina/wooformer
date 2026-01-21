@@ -82,10 +82,12 @@ function clickButtons(eventInformation) {
         if(global.gameState === global.STATES.GAMEOVER 
         ){
             global.gameState = global.STATES.MENU;
+            menuScreen.frameIndex = 0;
             // resetGame();
     
         } if(global.gameState === global.STATES.GAMEWON){
             global.gameState = global.STATES.MENU;
+            menuScreen.frameIndex = 0;
             
         } 
     }
