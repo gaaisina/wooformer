@@ -15,8 +15,8 @@
 
 ### Main Gameplay:
 <div style="text-align: center;">
-  <img src="" alt="Gameplay Screenshot" width="600">
-  <p>*Figure 1: Example of gameplay in action.*</p>
+  <img src="public/images/gamePlay_screenshot.png" alt="Gameplay Screenshot" width="600">
+  <p>Example of gameplay in action.</p>
 </div>
 
 ---
@@ -24,7 +24,7 @@
 ### Menu and UI:
 <div style="text-align: center;">
   <img src="public/images/menu.jpg" alt="Menu UI Screenshot" width="600">
-  <p>*Figure 2: Menu and user interface.*</p>
+  <p>Menu and user interface.</p>
 </div>
 
 ---
@@ -35,7 +35,7 @@ Below are the sprites used to create characters and objects in the game:
 ### Player Character:
 <div style="text-align: center;">
   <img src="public/images/runSpritesheet.png" alt="Player Spritesheet" width="500">
-  <p>*Figure 3: Player character animations.*</p>
+  <p>Player character running animations.</p>
 </div>
 
 ---
@@ -43,7 +43,7 @@ Below are the sprites used to create characters and objects in the game:
 ### Enemies and NPCs:
 <div style="text-align: center;">
   <img src="public/images/enemy.png" alt="Enemy Spritesheet" width="500">
-  <p>*Figure 4: Enemy animations.*</p>
+  <p>Enemy animations.</p>
 </div>
 
 ---
