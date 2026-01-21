@@ -1,4 +1,5 @@
 
+
 - Day 1. 12.01.2026.
 Today i started and wanted to set up as much basics as possible. 
 In the beginning it took me a very long time to decide whether i want to use the template or start the whole thing from scratch.
@@ -35,3 +36,8 @@ Today I started drawing the sprites, it turned out harder than I thought it woul
 
 - Day 9. 20.01.2026
 Drew the main charcter sprites, and now trying to add them to the code. Having problems with logic regrading the movements. 
+
+- Day 10. 21.01.2026
+Finished implementing the animation sprites! Mostly did debugging today, the game is almost ready, might add sounds tomorrow. But now I realized that I might've set up the gitLab files incorrectly, but hopefully its not a big deal to 
+fix.
+
