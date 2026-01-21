@@ -33,8 +33,8 @@ class Dog extends BaseGameObject {
 
         getBoxBounds = function() {
             let bounds = {
-                left: this.x + 10,
-                right: this.x + this.width - 10,
+                left: this.x + 5,
+                right: this.x + this.width - 5,
                 top: this.y,
                 bottom: this.y + this.height,
             };
@@ -133,10 +133,10 @@ class Dog extends BaseGameObject {
                           // Horizontal collision
                     if (overlapLeft < overlapRight) {
                         this.x = platformBounds.left - this.width;
-                        this.onGround = true;
+                        // this.onGround = true;
                     } else {
                         this.x = platformBounds.right;
-                        this.onGround = true;
+                        // this.onGround = true;
                     }
                         this.xVelocity = 0;
                     } else {

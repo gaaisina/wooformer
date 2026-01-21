@@ -101,25 +101,22 @@ function setVelocity(eventInformation) {
         case "d":
             global.facingLeft = false;
             global.playerFigure.xVelocity = 200;
-            global.playerFigure.frameRate = 16;
+            global.playerFigure.frameRate = 12;
             global.playerFigure.currentAnimation = "run";
             
-            
+
             break;
         case "a":
             global.facingLeft = true;
             global.playerFigure.xVelocity = -200;
-            global.playerFigure.frameRate = 16;
+            global.playerFigure.frameRate = 12;
             global.playerFigure.currentAnimation = "run";
-            // console.log(global.playerFigure.currentAnimation)
-            // console.log(global.playerFigure.x)
             break;
         case "w":
             if(global.playerFigure.onGround){
-            global.playerFigure.yVelocity = -1300;
-            global.playerFigure.currentAnimation = "run";
-            global.playerFigure.frameRate = 16;
-            console.log(global.playerFigure.currentAnimation)
+                global.playerFigure.yVelocity = -1300;
+                global.playerFigure.currentAnimation = "run";
+                global.playerFigure.frameRate = 16;
             }
             break;
     }
@@ -130,22 +127,21 @@ function clearVelocity(eventInformation) {
     switch (eventInformation.key) {
         case "d":
            global.playerFigure.xVelocity = 0;
+           global.playerFigure.frameRate = 8;
            global.playerFigure.currentAnimation = "walk";
-        //    global.playerFigure.frameRate = 0;
-        //    global.playerFigure.frameIndex = 0;
+            global.playerFigure.frameIndex = 0;
             break;
         case "a":
             global.playerFigure.xVelocity = 0;
+            global.playerFigure.frameRate = 8;
             global.playerFigure.currentAnimation = "walk";
-            // global.playerFigure.frameRate = 0;
-            // global.playerFigure.frameIndex = 0;
+            global.playerFigure.frameIndex = 0;
             break;
 
-        case "w":
-            
-            // global.playerFigure.frameIndex  = 0;
-            // global.playerFigure.frameRate = 0;
-            break;
+        // case "w":
+        //     // global.playerFigure.frameIndex = 0;
+        //     // global.playerFigure.frameRate = 0;
+        //     break;
 
 
     }
@@ -175,14 +171,14 @@ function intializeGame() {
     let platform3 = new Platform(340, grassY - 210, 60, 60 );
     let bone2 = new Bone(280, grassY - 450, 25, 25 );
 
-    let platform4 = new Platform(460, grassY - 100, 60, 60);
-    let platform5 = new Platform(520, grassY - 100, 60, 60 );
+    let platform4 = new Platform(470, grassY - 100, 60, 60);
+    let platform5 = new Platform(530, grassY - 100, 60, 60 );
     let bone3 = new Bone(460, grassY - 155, 25, 25 );
-    let enemy1 = new Enemy(520, grassY - 190, 100, 100);
+    let enemy1 = new Enemy(525, grassY - 190, 100, 100);
 
     let platform6 = new Platform(475, grassY - 420, 60, 60, );
-    let platform7 = new Platform(620, grassY - 355, 60, 60 );
-    let bone4 = new Bone(620, grassY - 420, 25, 25 );
+    let platform7 = new Platform(630, grassY - 355, 60, 60 );
+    let bone4 = new Bone(630, grassY - 480, 25, 25 );
 
     let platform8 = new Platform(700, grassY - 130, 60, 60 );
     let bone5 = new Bone(780, grassY - 140, 25, 25 );
@@ -196,7 +192,7 @@ function intializeGame() {
     let enemy2 = new Enemy(955, grassY - 130, 100, 100 );
 
     let platform12 = new Platform(1140, grassY - 450, 60, 60 );
-    let bone7 = new Bone(1150, grassY - 520, 25, 25 );
+    let bone7 = new Bone(1145, grassY - 560, 25, 25 );
 
     
 
