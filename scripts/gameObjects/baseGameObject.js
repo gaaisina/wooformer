@@ -19,10 +19,7 @@ class BaseGameObject {
     storePreviousPosition = function () {
         this.previousX = this.x;
         this.previousY = this.y;
-  }
-
-
-
+    }
 
     getBoxBounds = function () {
         let bounds = {
@@ -36,14 +33,13 @@ class BaseGameObject {
 
     reactToCollision = function (collidingObject) {
     }
-
+    // for safety, incase forget to override
     update = function () {
     }
 
-  
+    draw = function() {
 
-    
-
+    }
 
 
 }

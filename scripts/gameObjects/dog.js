@@ -42,6 +42,11 @@ class Dog extends BaseGameObject {
         }
 
     update = function() {
+        const currentAnim = this.animations[this.currentAnimation];
+        const canvasBounds = global.getCanvasBounds();
+        const playerBounds = this.getBoxBounds();
+
+
         this.onGround = false;
         // assume dog is in the air;
         // apply gravity
@@ -49,30 +54,19 @@ class Dog extends BaseGameObject {
             this.yVelocity += this.gravity * global.deltaTime
         }
         
-        //move
+        //movement
         this.x += this.xVelocity * global.deltaTime;
         this.y += this.yVelocity * global.deltaTime;
-        // this.yVelocity += this.gravity * global.deltaTime
-        // }
-        
-        // //move
-        // this.x += this.xVelocity * global.deltaTime;
-        // this.y += this.yVelocity * global.deltaTime;
-
-     
 
         // animation logic
-        const currentAnim = this.animations[this.currentAnimation];
-            
         this.animationTimer += global.deltaTime;
             if(this.animationTimer >= 1/this.frameRate) {
                 this.frameIndex = (this.frameIndex + 1) % currentAnim.frameCount;
                 this.animationTimer = 0; 
             }    
 
-        const canvasBounds = global.getCanvasBounds();
-        const playerBounds = this.getBoxBounds();
-        // so the dog doesnt move out of frame
+
+        // Bounds check so the dog doesnt mmove oout of the canvas
         if(playerBounds.top < canvasBounds.top){
             this.y = canvasBounds.top;
             this.yVelocity = 0; 
@@ -87,9 +81,6 @@ class Dog extends BaseGameObject {
             this.x = canvasBounds.right - this.width;
             this.xVelocity = 0;   
         }
-
-     
-
     }
 
 
@@ -116,6 +107,7 @@ class Dog extends BaseGameObject {
 
     reactToCollision = function (collisionObject) {
             this.onGround =false;
+            // collison check with the platforms
             if (collisionObject.name == "Platform") {
                 const playerBounds   = this.getBoxBounds();
                 const platformBounds = collisionObject.getBoxBounds();
@@ -154,12 +146,13 @@ class Dog extends BaseGameObject {
                     }  
                 } 
             } 
-
-            else if (collisionObject.name == "Bone") {
+            // collecting the bones
+            else if (collisionObject.name === "Bone") {
                     this.score++;
                     collisionObject.active = false;
                     global.bonesCollected--;
                     if(global.bonesCollected === 0){
+                        // when all bones are collected, show the gameWOn screen
                         global.gameState = global.STATES.GAMEWON
                     }
             }

@@ -82,12 +82,13 @@ function clickButtons(eventInformation) {
         if(global.gameState === global.STATES.GAMEOVER 
         ){
             global.gameState = global.STATES.MENU;
-            menuScreen.frameIndex = 0;
+            menuScreen.reset();
+            // menuScreen.frameIndex = 0;
             // resetGame();
     
         } if(global.gameState === global.STATES.GAMEWON){
             global.gameState = global.STATES.MENU;
-            menuScreen.frameIndex = 0;
+            menuScreen.reset();
             
         } 
     }
@@ -162,7 +163,7 @@ function intializeGame() {
         new Platform(x, global.canvas.height - 60, 60, 60 );
     }
     let grassY  = global.playerFigure.y + global.playerFigure.height;
-
+    // creating the platforms, bones and enemies
     let platform = new Platform(80, grassY - 110, 60, 60,);
     let platform1 = new Platform(140, grassY - 110, 60, 60, );
     let bone = new Bone(120, grassY - 280, 25, 25);
@@ -197,7 +198,7 @@ function intializeGame() {
     let bone7 = new Bone(1145, grassY - 560, 25, 25 );
 
     
-
+    // creating the score and life boards
     let scoreBoard = new ScoreCounter(10, 30, 300, 100 );
     scoreBoard.text = `Bones Collected:`
     scoreBoard.linkedPlayerObject = global.playerFigure;

@@ -8,7 +8,6 @@ class Enemy extends BaseGameObject {
 
     constructor(x, y, width, height){
         super(x, y, width, height);
-        // this.y = Math.random()*(540-150) + 150 ;
         this.yMin = this.y;
         this.yMax = this.y - 280;
         this.yVelocity = -200;
@@ -29,7 +28,7 @@ class Enemy extends BaseGameObject {
     }
 
 
-        getBoxBounds = function() {
+    getBoxBounds = function() {
         let bounds = {
             left: this.x + 20,
             right: this.x + this.width - 20,
@@ -41,15 +40,8 @@ class Enemy extends BaseGameObject {
 
     update = function () {
         this.storePreviousPosition();
+        //movement
         this.y += this.yVelocity * global.deltaTime;
-       
-        // if( this.y <= this.yMax){
-        //     this.y = this.yMax;
-        //     this.yVelocity = 200; 
-        // } else if(this.y >= this.yMin) {
-        //     this.y = this.yMin
-        //     this.yVelocity = -200
-        // }
           if( this.y <= this.yMax){
             this.y = this.yMax;
             this.yVelocity = 170;
@@ -63,6 +55,7 @@ class Enemy extends BaseGameObject {
         if(this.yVelocity > 0){
             this.frameIndex = 0;
         } else{
+            // when the timer is bigger than the time per frame, we trigger the change
             this.animationTimer += global.deltaTime;
             if(this.animationTimer >= 1/this.frameRate) {
                 this.frameIndex++;
@@ -72,14 +65,13 @@ class Enemy extends BaseGameObject {
                     this.animationTimer = 0;
             }
         } 
-        // when the timer is bigger than the time per frame, we trigger the change
-        //  this.frameIndex = (this.frameIndex + 1) % this.animations.enemy.frameCount;
-            // this.animationTimer = 0;
+
+
     }
 
     reactToCollision = function (collidingObject) {
-        if (collidingObject.name ===  "Dog" && collidingObject.active)
-        {
+        if (collidingObject.name ===  "Dog" && collidingObject.active) {
+
             collidingObject.lifeCounter--;
             collidingObject.x = collidingObject.startX;
             collidingObject.y = collidingObject.startY;
