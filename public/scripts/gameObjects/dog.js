@@ -15,15 +15,15 @@ class Dog extends BaseGameObject {
             // image
             this.runImg = new Image();
             this.runImg.src = './images/runSpritesheet.png';
-            this.walkRightImg = new Image();
-            this.walkRightImg.src = './images/walkRight.png';
+            this.idleImg = new Image();
+            this.idleImg.src = './images/idleSpritesheet.png';
             // animation
-            this.currentAnimation = "walk";
+            this.currentAnimation = "idle";
             this.frameIndex  = 0;
             this.frameRate = 0;
             this.animations = {
                 run: { image: this.runImg, frameCount: 8, frameWidth: 206, frameHeight: 206},
-                walk: { image: this.walkRightImg, frameCount: 4, frameWidth: 200, frameHeight: 200}
+                idle: { image: this.idleImg, frameCount: 7, frameWidth: 206, frameHeight: 206}
                 };
 
 
