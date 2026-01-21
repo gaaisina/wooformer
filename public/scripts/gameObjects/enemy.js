@@ -9,7 +9,7 @@ class Enemy extends BaseGameObject {
     constructor(x, y, width, height){
         super(x, y, width, height);
         this.yMin = this.y;
-        this.yMax = this.y - 280;
+        this.yMax = this.y - 290;
         this.yVelocity = -200;
         // image
         this.enemyImg = new Image();
@@ -20,9 +20,9 @@ class Enemy extends BaseGameObject {
         this.frameRate = 8;
         this.animations = {
             enemy: { image: this.enemyImg, 
-                    frameCount: 5, 
-                    frameWidth: 202, 
-                    frameHeight: 202}
+                    frameCount: 7, 
+                    frameWidth: 156, 
+                    frameHeight: 156}
             };
         this.animationTimer = 0;
     }
