@@ -1,64 +1,63 @@
-Example plain HTML site using GitLab Pages.
+# 🎮 **Game Title** 
 
-Learn more about GitLab Pages at https://pages.gitlab.io and the official
-documentation https://docs.gitlab.com/ce/user/project/pages/.
+> **Short Pitch**: A cute platformer game where a determined dog goes on a walk and has to collect all the bones while avoiding enemies to finish it.
+> 
+> 
 
 ---
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+## 🌐 **Play the Game**
+<!-- [Click here to play the game!](https://your-github-username.github.io/repository-name) -->
 
-- [GitLab CI](#gitlab-ci)
-- [GitLab User or Group Pages](#gitlab-user-or-group-pages)
-- [Did you fork this project?](#did-you-fork-this-project)
-- [Troubleshooting](#troubleshooting)
+---
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+## 📸 **Screenshots**
 
-## GitLab CI
+### Main Gameplay:
+<div style="text-align: center;">
+  <img src="gameplay.png" alt="Gameplay Screenshot" width="600">
+  <p>*Figure 1: Example of gameplay in action.*</p>
+</div>
 
-This project's static Pages are built by [GitLab CI][ci], following the steps
-defined in [`.gitlab-ci.yml`](.gitlab-ci.yml):
+---
 
-```
-image: busybox
+### Menu and UI:
+<div style="text-align: center;">
+  <img src="" alt="Menu UI Screenshot" width="600">
+  <p>*Figure 2: Menu and user interface.*</p>
+</div>
 
-pages:
-  stage: deploy
-  script:
-  - echo 'Nothing to do...'
-  artifacts:
-    paths:
-    - public
-    expire_in: 1 day
-  rules:
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-```
+---
 
-The above example expects to put all your HTML files in the `public/` directory.
+## 🎨 **Spritesheets**
+Below are the sprites used to create characters and objects in the game:
 
-## GitLab User or Group Pages
+### Player Character:
+<div style="text-align: center;">
+  <img src="" alt="Player Spritesheet" width="500">
+  <p>*Figure 3: Player character animations.*</p>
+</div>
 
-To use this project as your user/group website, you will need one additional
-step: just rename your project to `namespace.gitlab.io`, where `namespace` is
-your `username` or `groupname`. This can be done by navigating to your
-project's **Settings**.
+---
 
-Read more about [user/group Pages][userpages] and [project Pages][projpages].
+### Enemies and NPCs:
+<div style="text-align: center;">
+  <img src="" alt="Enemy Spritesheet" width="500">
+  <p>*Figure 4: Enemy animations.*</p>
+</div>
 
-## Did you fork this project?
+---
 
-If you forked this project for your own use, please go to your project's
-**Settings** and remove the forking relationship, which won't be necessary
-unless you want to contribute back to the upstream project.
+## ✍️ **Reflection**
 
-## Troubleshooting
+### What went well:
+- **Creative Design:** 
+- **Core Mechanics:** 
 
-1. CSS is missing! That means that you have wrongly set up the CSS URL in your
-   HTML files. Have a look at the [index.html] for an example.
+### Challenges:
+- **Time Constraints:** 
+- **Bug Fixes:** 
 
-[ci]: https://about.gitlab.com/gitlab-ci/
-[index.html]: https://gitlab.com/pages/plain-html/blob/master/public/index.html
-[userpages]: https://docs.gitlab.com/ce/user/project/pages/introduction.html#user-or-group-pages
-[projpages]: https://docs.gitlab.com/ce/user/project/pages/introduction.html#project-pages
+### Lessons Learned:
+- **Prototyping Matters:** 
+- **Keep it Simple:** 
