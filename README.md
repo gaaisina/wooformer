@@ -34,10 +34,12 @@ Below are the sprites used to create characters and objects in the game:
 
 ### Player Character:
 <div style="text-align: center;">
+  <p>Player character running animations.</p>
   <img src="public/images/runSpritesheet.png" alt="Player Spritesheet Running" width="500">
-  <p>Player character running animations.</p> </br>
-  <img src="public/images/idleSpritesheet.png" alt="Player Spritesheet Idle" width="500">
+   </br>
   <p>Player character idle animations.</p>
+  <img src="public/images/idleSpritesheet.png" alt="Player Spritesheet Idle" width="500">
+
 </div>
 
 ---
