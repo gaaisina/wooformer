@@ -67,8 +67,8 @@ class Dog extends BaseGameObject {
 
 
         // Bounds check so the dog doesnt mmove oout of the canvas
-        if(playerBounds.top < canvasBounds.top){
-            this.y = canvasBounds.top;
+        if(playerBounds.top < canvasBounds.top - 70){
+            this.y = canvasBounds.top - 70;
             this.yVelocity = 0; 
         } 
 

@@ -102,7 +102,7 @@ function setVelocity(eventInformation) {
     switch (eventInformation.key) {
         case "d":
             global.facingLeft = false;
-            global.playerFigure.xVelocity = 200;
+            global.playerFigure.xVelocity = 300;
             global.playerFigure.frameRate = 16;
             global.playerFigure.currentAnimation = "run";
             
@@ -110,13 +110,13 @@ function setVelocity(eventInformation) {
             break;
         case "a":
             global.facingLeft = true;
-            global.playerFigure.xVelocity = -200;
+            global.playerFigure.xVelocity = -300;
             global.playerFigure.frameRate = 16;
             global.playerFigure.currentAnimation = "run";
             break;
         case "w":
             if(global.playerFigure.onGround){
-                global.playerFigure.yVelocity = -1300;
+                global.playerFigure.yVelocity = -1400;
                 global.playerFigure.currentAnimation = "run";
                 global.playerFigure.frameRate = 16;
             }
@@ -160,12 +160,12 @@ function intializeGame() {
     global.playerFigure = new Dog(2, 500, 70, 70);
     // loop for creating grass
     for( let x = 0; x < 1200; x += 50){
-        new Platform(x, global.canvas.height - 60, 60, 60 );
+        new Platform(x, global.canvas.height - 60, 55, 55 );
     }
     let grassY  = global.playerFigure.y + global.playerFigure.height;
     // creating the platforms, bones and enemies
-    let platform = new Platform(80, grassY - 110, 60, 60,);
-    let platform1 = new Platform(140, grassY - 110, 60, 60, );
+    let platform = new Platform(80, grassY - 110, 55, 55);
+    let platform1 = new Platform(135, grassY - 110, 55, 55, );
     let bone = new Bone(120, grassY - 280, 25, 25);
     let bone1 = new Bone(210, grassY - 90, 25, 25 );
     let enemy = new Enemy(190, grassY-110, 90, 90);
@@ -209,7 +209,22 @@ function intializeGame() {
 }  
 
 
+let browserLeft ;
+function visibilityChanged()  {
+
+    if(document.visibilityState === "hidden"){
+        browserLeft = performance.now();
+
+    } else if(document.visibilityState === "visible") {
+        let timeDifference = performance.now() - browserLeft;
+        global.previousTotalTime += timeDifference;
+        console.log('time')
+    }
+}
+
 requestAnimationFrame(gameLoop);
+
 document.addEventListener("keyup", clearVelocity);
 document.addEventListener("keydown", setVelocity);
 document.addEventListener("keydown", clickButtons);
+document.addEventListener("visibilitychange", visibilityChanged)

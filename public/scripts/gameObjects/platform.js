@@ -9,15 +9,15 @@ class Platform extends BaseGameObject {
         this.platformImg.src= "./images/platform.png";
     }
 
-            getBoxBounds = function() {
-        let bounds = {
-            left: this.x,
-            right: this.x + this.width,
-            top: this.y + 5,
-            bottom: this.y + this.height - 5,
-        };
-        return bounds
-    }
+        getBoxBounds = function() {
+            let bounds = {
+                left: this.x,
+                right: this.x + this.width,
+                top: this.y + 5,
+                bottom: this.y + this.height - 5,
+            };
+            return bounds
+        }
    
     draw = function () {
     
