@@ -6,7 +6,7 @@ class LifeLost {
         this.timer = 0;
         this.duration = 1;
         this.lifeLostImg = new Image();
-        this.lifeLostImg.src = './images/lifeLost.jpg'; 
+        this.lifeLostImg.src = './images/lifeLost.png'; 
     }
 
     show = function() {
@@ -29,11 +29,9 @@ class LifeLost {
 
     draw = function() {
         if (this.active){
-        // global.ctx.fillStyle = "#358841";
-        // global.ctx.font = " bold 25px sans-serif";
-        // global.ctx.textAlign  = 'center';       
-        // global.ctx.fillText(`Oops you lost a life`, 800, 300);
-        global.ctx.drawImage(this.lifeLostImg, 0, 0, 1200, 600);
+        global.ctx.shadowColor = "rgba(0, 0, 0, 0.3)";
+
+        global.ctx.drawImage(this.lifeLostImg, 200, 100, 800, 400);
         } 
     }
 
