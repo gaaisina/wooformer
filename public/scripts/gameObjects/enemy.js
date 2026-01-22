@@ -1,5 +1,6 @@
 import { global } from "../global.js";
 import { BaseGameObject } from "./baseGameObject.js";
+import { LifeLost } from "./lifeLostMessage.js";
 
 
 
@@ -78,6 +79,7 @@ class Enemy extends BaseGameObject {
             collidingObject.xVelocity = 0;
             collidingObject.yVelocity = 0;
             global.facingLeft = false;
+          
 
             if(collidingObject.lifeCounter <= 0) {
                 // here the player loses allthree lives, so has to restart the level

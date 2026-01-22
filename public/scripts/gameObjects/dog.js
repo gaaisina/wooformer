@@ -20,7 +20,7 @@ class Dog extends BaseGameObject {
             // animation
             this.currentAnimation = "idle";
             this.frameIndex  = 0;
-            this.frameRate = 0;
+            this.frameRate = 6;
             this.animations = {
                 run: { image: this.runImg, frameCount: 8, frameWidth: 206, frameHeight: 206},
                 idle: { image: this.idleImg, frameCount: 7, frameWidth: 206, frameHeight: 206}

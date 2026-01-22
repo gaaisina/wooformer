@@ -15,9 +15,9 @@ class Platform extends BaseGameObject {
                 right: this.x + this.width,
                 top: this.y + 5,
                 bottom: this.y + this.height - 5,
-            };
-            return bounds
-        }
+        };
+        return bounds
+    }
    
     draw = function () {
     
