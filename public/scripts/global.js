@@ -13,6 +13,7 @@ global.allGameObjects = [];
 global.playerFigure;
 global.bonesCollected = 8;
 global.facingLeft = false;
+global.lifeLostMessage;
 global.STATES = {
   MENU: 'menu',
   PLAYING: 'playing',

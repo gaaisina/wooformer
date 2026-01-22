@@ -15,6 +15,7 @@ import { LifeLost } from "./gameObjects/lifeLostMessage.js";
 let gameOverScreen = new GameOver;
 let gameWonScreen = new GameWon;
 let menuScreen = new Menu;
+global.lifeLostMessage = new LifeLost;
 const bakground = document.querySelector('#background')
 
 function gameLoop(totalTime) {
@@ -42,6 +43,12 @@ function gameLoop(totalTime) {
                 global.checkCollisionWithAnyObject(currentGameobject);
                 currentGameobject.draw();
             }
+
+            // call the lifeLostMessage after the loop that goes through the object array, so it's drawn on top of other objects
+            global.lifeLostMessage.update();
+            global.lifeLostMessage.draw();
+            // global.lifeLostMessage.reset();
+            
             break;
 
         case global.STATES.GAMEOVER:
