@@ -82,12 +82,12 @@ function clickButtons(eventInformation) {
         if(global.gameState === global.STATES.GAMEOVER 
         ){
             global.gameState = global.STATES.MENU;
-            menuScreen.frameIndex = 8;
+            menuScreen.skipToEnd();
   
     
         } if(global.gameState === global.STATES.GAMEWON){
             global.gameState = global.STATES.MENU;
-            menuScreen.frameIndex = 8;
+            menuScreen.skipToEnd();
             
         } 
     }
@@ -151,9 +151,6 @@ function clearVelocity(eventInformation) {
 }
 
 
-
-
-
 function intializeGame() { 
    
     global.gameState = global.STATES.PLAYING;
@@ -166,36 +163,36 @@ function intializeGame() {
     // creating the platforms, bones and enemies
     let platform = new Platform(80, grassY - 110, 55, 55);
     let platform1 = new Platform(135, grassY - 110, 55, 55, );
-    let bone = new Bone(120, grassY - 280, 25, 25);
-    let bone1 = new Bone(210, grassY - 90, 25, 25 );
+    let bone = new Bone(120, grassY - 280, 50, 50);
+    let bone1 = new Bone(210, grassY - 90, 50, 50 );
     let enemy = new Enemy(190, grassY-110, 90, 90);
 
     let platform2 = new Platform(280, grassY - 210, 60, 60 );
     let platform3 = new Platform(340, grassY - 210, 60, 60 );
-    let bone2 = new Bone(280, grassY - 450, 25, 25 );
+    let bone2 = new Bone(280, grassY - 450, 50, 50 );
 
     let platform4 = new Platform(470, grassY - 100, 60, 60);
     let platform5 = new Platform(530, grassY - 100, 60, 60 );
-    let bone3 = new Bone(460, grassY - 155, 25, 25 );
+    let bone3 = new Bone(460, grassY - 155, 50, 50 );
     let enemy1 = new Enemy(525, grassY - 190, 100, 100);
 
-    let platform6 = new Platform(475, grassY - 420, 60, 60, );
-    let platform7 = new Platform(630, grassY - 355, 60, 60 );
-    let bone4 = new Bone(630, grassY - 480, 25, 25 );
+    let platform6 = new Platform(475, grassY - 420, 55, 55, );
+    let platform7 = new Platform(630, grassY - 355, 55, 55 );
+    let bone4 = new Bone(630, grassY - 480, 50, 50 );
 
-    let platform8 = new Platform(700, grassY - 130, 60, 60 );
-    let bone5 = new Bone(830, grassY - 130, 25, 25 );
+    let platform8 = new Platform(700, grassY - 130, 55, 55 );
+    let bone5 = new Bone(830, grassY - 130, 50, 50 );
 
     let platform9 = new Platform(840, grassY - 230, 60, 60 );
-    let platform10 = new Platform(900, grassY - 230, 60, 60, );
+    let platform10 = new Platform(900, grassY - 230, 60, 60 );
     
 
-    let platform11 = new Platform(1050, grassY - 370, 60, 60, );
-    let bone6 = new Bone(980, grassY - 400, 25, 25 );
+    let platform11 = new Platform(1050, grassY - 370, 55, 55, );
+    let bone6 = new Bone(980, grassY - 400, 50, 50 );
     let enemy2 = new Enemy(955, grassY - 130, 100, 100 );
 
-    let platform12 = new Platform(1140, grassY - 450, 60, 60 );
-    let bone7 = new Bone(1145, grassY - 560, 25, 25 );
+    let platform12 = new Platform(1140, grassY - 450, 55, 55 );
+    let bone7 = new Bone(1145, grassY - 540, 50, 50 );
 
     
     // creating the score and life boards
@@ -203,20 +200,20 @@ function intializeGame() {
     scoreBoard.text = `Bones Collected:`
     scoreBoard.linkedPlayerObject = global.playerFigure;
 
-    let lifeCount = new LifeCounter(10, 60, 300, 100 );
+    let lifeCount = new LifeCounter(10, 55, 300, 100 );
     lifeCount.text = `Lives left:`
     lifeCount.linkedPlayerObject = global.playerFigure;
 }  
 
 
-let browserLeft ;
+let browserLeftTime ;
 function visibilityChanged()  {
 
     if(document.visibilityState === "hidden"){
-        browserLeft = performance.now();
+        browserLeftTime = performance.now();
 
     } else if(document.visibilityState === "visible") {
-        let timeDifference = performance.now() - browserLeft;
+        let timeDifference = performance.now() - browserLeftTime;
         global.previousTotalTime += timeDifference;
         console.log('time')
     }

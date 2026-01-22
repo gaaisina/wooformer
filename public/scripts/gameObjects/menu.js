@@ -34,10 +34,16 @@ class Menu {
         }
     }
 
-    reset = function() {
-        this.frameIndex = 0;
+    // reset = function() {
+    //     this.frameIndex = 0;
+    //     this.animationTimer = 0;
+    //     this.animationComplete = false;
+    // }
+
+    skipToEnd = function() {
+        this.frameIndex = 8;
         this.animationTimer = 0;
-        this.animationComplete = false;
+        this.animationComplete = true;
     }
        
     draw = function () {

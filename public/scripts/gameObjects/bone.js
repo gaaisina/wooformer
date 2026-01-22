@@ -7,8 +7,8 @@ class Bone extends BaseGameObject {
     constructor(x, y, width, height) {
         super(x, y, width, height);
         this.name = `Bone`;
-        this.width = 50;
-        this.height = 50;
+        // this.width = 50;
+        // this.height = 50;
         // image
         this.boneImg = new Image();
         this.boneImg.src = './images/BoneSpritesheet.png';
