@@ -7,7 +7,7 @@
 ---
 
 ## 🌐 **Play the Game**
-<!-- [Click here to play the game!](https://cc251002.github.io/valeriiagaisina-game) -->
+ [Click here to play the game!](https://valeriiagaisina-game-05320a.pages.nwt.fhstp.ac.at/) 
 
 ---
 
