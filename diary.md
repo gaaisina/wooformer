@@ -41,3 +41,6 @@ Drew the main charcter sprites, and now trying to add them to the code. Having p
 Finished implementing the animation sprites! Mostly did debugging today, the game is almost ready, might add sounds tomorrow. But now I realized that I might've set up the gitLab files incorrectly, but hopefully its not a big deal to 
 fix. Update: I fixed it, with the help of Claude:) 
 
+- Day 11. 22.01.2026 
+Finished debugging the movement, sprites, animations. Feel pretty contempt with my result, based on my experience. Finally finished the gitLab det up fully.
+
