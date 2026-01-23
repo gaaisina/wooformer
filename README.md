@@ -56,7 +56,7 @@ Below are the sprites used to create characters and objects in the game:
 
 ### What went well:
 - **Creative Design: Because I chose a platformer, which has simple logic, I had a lot of time to thinkabout the design and the aesthetics. As soon as I decided to make the player a dog, everything else came together very quickly(enemies - cats; collectables - bones; etc.)** 
-- **Core Mechanics: ** 
+
 
 ### Challenges:
 - **Time Constraints: Since my game is pretty simple, most of the time I felt like I could manage the constraints. Except for sprite drawing and implementation, that took a very long time,  and I was nervous that wouldn't have been able to finish it.** 
