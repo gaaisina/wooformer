@@ -8,11 +8,6 @@
  #canvas {
   max-width: 100%;
   height: auto;
-  /* background-color: lightblue; */
-   /* width: 100vw;
-   height: auto;
-   max-height: 100vh; 
-   display: absolute; */
 } 
 
 
@@ -22,7 +17,6 @@
     top: 0;
     max-width:100%; 
     max-height: 99%;
-    /* background-image: url("./images/background.jpg"); */
     background-size: cover;
     
 }

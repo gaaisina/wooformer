@@ -2,7 +2,6 @@ import { global } from "./global.js";
 import { Dog } from "./gameObjects/dog.js";
 import { BaseGameObject } from "./gameObjects/baseGameObject.js";
 import { Platform } from "./gameObjects/platform.js";
-
 import { Bone } from "./gameObjects/bone.js";
 import { Enemy } from "./gameObjects/enemy.js";
 import { ScoreCounter } from "./gameObjects/scoreCounter.js";
@@ -12,7 +11,8 @@ import { GameWon } from "./gameObjects/gameWon.js";
 import { Menu } from "./gameObjects/menu.js";
 import { LifeLost } from "./gameObjects/lifeLostMessage.js";
 
-let gameOverScreen = new GameOver;
+// instances for the game over/won, menu screens
+let gameOverScreen = new GameOver; 
 let gameWonScreen = new GameWon;
 let menuScreen = new Menu;
 global.lifeLostMessage = new LifeLost;
@@ -29,14 +29,14 @@ function gameLoop(totalTime) {
 
     switch (global.gameState) {
         case global.STATES.MENU:
-            menuScreen.update();
+            menuScreen.update(); // for the animations
             menuScreen.draw();
             break;
         case global.STATES.PLAYING:
             for (let i = 0; i < global.allGameObjects.length; i++) {
                 let currentGameobject = global.allGameObjects[i];
                 if (currentGameobject.active == false) {
-                    continue;
+                    continue; // check if the objetct is not active and move one to the next one 
                 }
                 currentGameobject.storePreviousPosition();
                 currentGameobject.update();
@@ -47,7 +47,6 @@ function gameLoop(totalTime) {
             // call the lifeLostMessage after the loop that goes through the object array, so it's drawn on top of other objects
             global.lifeLostMessage.update();
             global.lifeLostMessage.draw();
-            // global.lifeLostMessage.reset();
             
             break;
 
@@ -68,14 +67,12 @@ function gameLoop(totalTime) {
 
 function resetGame() {
 
-
     global.allGameObjects = [];
     global.bonesCollected = 8;
     global.deltaTime = 0;
     global.facingLeft = false;
     global.lifeLostMessage.timer = 0;
     intializeGame();
-
 
 }
 
@@ -115,8 +112,6 @@ function setVelocity(eventInformation) {
             global.playerFigure.xVelocity = 300;
             global.playerFigure.frameRate = 16;
             global.playerFigure.currentAnimation = "run";
-
-
             break;
         case "a":
             global.facingLeft = true;
@@ -174,7 +169,9 @@ function intializeGame() {
     for (let x = 0; x < 1200; x += 50) {
         new Platform(x, global.canvas.height - 60, 55, 55);
     }
+
     let grassY = global.playerFigure.y + global.playerFigure.height;
+
     // creating the platforms, bones and enemies
     let platform = new Platform(80, grassY - 110, 55, 55);
     let platform1 = new Platform(130, grassY - 110, 55, 55,);
@@ -220,7 +217,7 @@ function intializeGame() {
     lifeCount.linkedPlayerObject = global.playerFigure;
 }
 
-// function, that makes sure tha game updates the timer and state(player position)  when user leaves the browser
+// function, that makes sure that game updates the timer and state(player position) when user leaves the browser
 let browserLeftTime;
 function visibilityChanged() {
 
@@ -250,10 +247,3 @@ function checkImagesLoaded() {
 }
 
 menuScreen.menuImg.onload = checkImagesLoaded;
-
-// requestAnimationFrame(gameLoop);
-
-// document.addEventListener("keyup", clearVelocity);
-// document.addEventListener("keydown", setVelocity);
-// document.addEventListener("keydown", clickButtons);
-// document.addEventListener("visibilitychange", visibilityChanged)
