@@ -44,3 +44,6 @@ fix. Update: I fixed it, with the help of Claude:)
 - Day 11. 22.01.2026 
 Finished debugging the movement, sprites, animations. Feel pretty contempt with my result, based on my experience. Finally finished the gitLab det up fully.
 
+- Day 12. 23.01.26
+Today was the last day where we all presented our games and got to test them. I think it went pretty well, it was nice to see people play my game and I could see where I needed to improve.
+
