@@ -4,8 +4,6 @@ class BaseGameObject {
       constructor (x, y, width, height) {
         this.x = x;
         this.y = y;
-        this.previousX = this.x;
-        this.previousY = this.y
         this.active = true;
         this.width = width;
         this.height = height;
