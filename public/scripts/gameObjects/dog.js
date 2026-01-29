@@ -11,7 +11,7 @@ class Dog extends BaseGameObject {
         this.score = 0;
         this.lifeCounter = 3;
         this.startX = this.x;
-        this.startY = this.y
+        this.startY = this.y;
             // image
             this.runImg = new Image();
             this.runImg.src = './images/runSpritesheet.png';
@@ -51,7 +51,7 @@ class Dog extends BaseGameObject {
         // assume dog is in the air;
         // apply gravity
         if (!this.onGround) {
-            this.yVelocity += this.gravity * global.deltaTime
+            this.yVelocity += this.gravity * global.deltaTime;
         }
         
         //movement
@@ -59,7 +59,9 @@ class Dog extends BaseGameObject {
         this.y += this.yVelocity * global.deltaTime;
 
         // animation logic
+        //create a timer
         this.animationTimer += global.deltaTime;
+        // when the timer is bigger than the time per frame, we trigger the change
             if(this.animationTimer >= 1/this.frameRate) {
                 this.frameIndex = (this.frameIndex + 1) % currentAnim.frameCount;
                 this.animationTimer = 0; 
