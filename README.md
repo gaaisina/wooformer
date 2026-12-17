@@ -1,6 +1,6 @@
 # 🎮 **Wooformer** 
 
-> **Short Pitch**: A cute platformer game where a determined dog goes on a walk and has to collect all the bones while avoiding enemies to finish it.
+> A cute platformer game where a determined dog goes on a walk and has to collect all the bones while avoiding enemies to finish it.
 > 
 > 
 
@@ -53,4 +53,5 @@ Below are the sprites used to create characters and objects in the game:
 ---
 
 ### Context
-University project,[ USTP, Bachelor Creative Computing, Winter Semester 2025]
+University project
+[ USTP, Bachelor Creative Computing, Winter Semester 2025]
